@@ -22,6 +22,8 @@ jobs:
       - name: Generate app icons
         continue-on-error: true
         run: npx --yes @capacitor/assets generate --android
+      - name: Apply launcher icons
+        run: cp -R assets/android/res/. android/app/src/main/res/
       - name: Add notification permissions
         run: |
           M=android/app/src/main/AndroidManifest.xml
