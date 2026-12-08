@@ -1,4 +1,25 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مخطط أيامي</title>
+<meta name="description" content="مخطط أيامي — نظّم يومك، واكسب سنتك. تطبيق لتخطيط المهام اليومية والأسبوعية والشهرية والسنوية، بالعربي والإنجليزي، مع إحصائيات وإنجازات.">
+<meta name="theme-color" content="#0E7A6E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1315" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مخطط أيامي">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مخطط أيامي">
+<meta property="og:title" content="مخطط أيامي — نظّم يومك، واكسب سنتك">
+<meta property="og:description" content="خطّط مهامك اليومية والأسبوعية والشهرية والسنوية، وتابع إنجازك وإحصائياتك، واكسب النقاط والإنجازات.">
+<meta property="og:url" content="https://el-bssawy.github.io/ayami/">
+<meta property="og:image" content="https://el-bssawy.github.io/ayami/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +127,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sdot[data-state="error"]{background:var(--danger)}
 #page{display:flex;flex-direction:column;gap:14px;min-width:0}
 #page.enter{animation:rise .35s ease both}
+#page.sl-next{animation:slNext .3s cubic-bezier(.2,.8,.3,1) both}
+#page.sl-prev{animation:slPrev .3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes slNext{from{opacity:.35;transform:translateX(var(--sx,24px))}to{opacity:1;transform:none}}
+@keyframes slPrev{from{opacity:.35;transform:translateX(var(--sx,-24px))}to{opacity:1;transform:none}}
 
 /* bottom nav */
 #bnav{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -470,7 +495,7 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 
 <div id="splash" role="status" aria-label="loading">
   <div class="sp-in">
-    <svg class="sp-logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17B3A0"/><stop offset="1" stop-color="#0A4A5A"/></linearGradient></defs><rect width="100" height="100" rx="27" fill="url(#lgS)"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="7"/><circle class="lg-arc" cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 50 50)"/><path class="lg-tick" d="M39.5 51l7.5 7.5L61.5 43" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/><circle class="lg-dot" cx="23" cy="50" r="5.5" fill="#F2B84B" stroke="#0A4A5A" stroke-width="2.5"/></svg>
+    <svg class="sp-logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgS" x1="11" y1="4" x2="94" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#23C6AE"/><stop offset=".5" stop-color="#0E7A6E"/><stop offset="1" stop-color="#08394B"/></linearGradient></defs><rect x="2.3" y="2.3" width="95.4" height="95.4" rx="23" fill="url(#lgS)"/><circle cx="50" cy="50" r="29.3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6.6"/><circle class="lg-arc" cx="50" cy="50" r="29.3" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 50 50)"/><path class="lg-tick" d="M39 48.8l7.4 7.4L61.3 39.8" fill="none" stroke="#fff" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/><circle class="lg-dot" cx="20.7" cy="50" r="5.5" fill="#F7C05A" stroke="#08394B" stroke-width="1.8"/></svg>
     <div class="sp-name">مخطط أيامي</div>
     <div class="sp-tag">نظّم يومك، واكسب سنتك<br><span dir="ltr">Plan your day, win your year</span></div>
     <div class="sp-bar"><i></i></div>
@@ -551,6 +576,8 @@ s_ws:'أول يوم في الأسبوع',s_hours:'ساعات الجدول',s_hs:
 s_alert:'نبّهني قبل المهمة بـ',a0:'في وقت المهمة بالضبط',a5:'5 دقائق',a10:'10 دقائق',a15:'15 دقيقة',a30:'30 دقيقة',a60:'ساعة',
 s_alNoteNative:'التنبيهات تعمل حتى لو التطبيق مقفول.',s_alNoteWeb:'التنبيهات تعمل في تطبيق أندرويد فقط. هنا بتتحفظ المدة لتُستخدم في التطبيق.',
 s_backup:'نسخة احتياطية',s_export:'تصدير',s_import:'استيراد',
+s_bkNote:'التصدير بيحفظ كل بياناتك في ملف واحد. على التلفون هتفتح قائمة المشاركة وتختار مكان الحفظ.',
+swipeTip:'تقدر تسحب شمال أو يمين للتنقل بين الصفحات، وعلى كارت اليوم أو التقويم لتغيير التاريخ.',
 s_whereCloud:'بياناتك محفوظة في حسابك وتظهر على أي جهاز تفتح منه هذه الصفحة وأنت مسجّل الدخول.',
 s_whereLocal:'بياناتك محفوظة على هذا الجهاز وهذا المتصفح فقط. سجّل الدخول لحفظها في حسابك.',
 s_exNo:'التصدير غير متاح هنا.',s_exOk:'تم حفظ النسخة الاحتياطية.',s_exCancel:'تم الإلغاء.',s_exFail:'تعذر حفظ الملف.',
@@ -616,6 +643,8 @@ s_ws:'First day of the week',s_hours:'Schedule hours',s_hs:'Starts at',s_he:'End
 s_alert:'Remind me before a task by',a0:'Exactly at the task time',a5:'5 minutes',a10:'10 minutes',a15:'15 minutes',a30:'30 minutes',a60:'1 hour',
 s_alNoteNative:'Reminders work even when the app is closed.',s_alNoteWeb:'Reminders work in the Android app only. The setting is saved here for the app to use.',
 s_backup:'Backup',s_export:'Export',s_import:'Import',
+s_bkNote:'Export saves all your data in one file. On the phone, a share sheet opens so you pick where to save it.',
+swipeTip:'Swipe left or right to move between pages, and on the day card or calendar to change the date.',
 s_whereCloud:'Your data is saved to your account and shows on any device where you open this page signed in.',
 s_whereLocal:'Your data is saved on this device and browser only. Sign in to save it to your account.',
 s_exNo:'Export is not available here.',s_exOk:'Backup saved.',s_exCancel:'Cancelled.',s_exFail:"Couldn't save the file.",
@@ -711,7 +740,7 @@ var icPrev=function(){return lang()==='ar'?IC.chevR:IC.chevL};
 var icNext=function(){return lang()==='ar'?IC.chevL:IC.chevR};
 
 function logoSVG(id,cls){
-  return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17B3A0"/><stop offset="1" stop-color="#0A4A5A"/></linearGradient></defs><rect width="100" height="100" rx="27" fill="url(#'+id+')"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="7"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 50 50)"/><path d="M39.5 51l7.5 7.5L61.5 43" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="50" r="5.5" fill="#F2B84B" stroke="#0A4A5A" stroke-width="2.5"/></svg>';
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="11" y1="4" x2="94" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#23C6AE"/><stop offset=".5" stop-color="#0E7A6E"/><stop offset="1" stop-color="#08394B"/></linearGradient></defs><rect x="2.3" y="2.3" width="95.4" height="95.4" rx="23" fill="url(#'+id+')"/><circle cx="50" cy="50" r="29.3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6.6"/><circle cx="50" cy="50" r="29.3" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 50 50)"/><path d="M39 48.8l7.4 7.4L61.3 39.8" fill="none" stroke="#fff" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.7" cy="50" r="5.5" fill="#F7C05A" stroke="#08394B" stroke-width="1.8"/></svg>';
 }
 /* ---------- data helpers ---------- */
 function yr(y){y=String(y);if(!S.years[y])S.years[y]={tasks:{},rdone:{},rskip:{},led:{}};var q=S.years[y];if(!q.led)q.led={};return q}
@@ -893,7 +922,7 @@ function homePage(now){
   var hj=hijri(dt);
   var cd;
   cd=lock?'<div class="cd"><div class="cd-row"><span class="cd-l">'+L('dayEnded')+'</span></div></div>':cdHTML(L('leftUntil',L('wDay')),dt,addDays(dt,1));
-  var hero='<section class="hero">'+
+  var hero='<section class="hero" data-swipe="period">'+
     '<div class="hr-top"><button class="hr-nav" type="button" data-act="dprev" aria-label="'+L('prev')+'">'+icPrev()+'</button>'+
     '<div class="hr-mid"><div class="hr-greet">'+(isToday?greeting():dname(dt.getDay()))+'</div>'+(isToday?'':'<button class="hr-today" type="button" data-act="today">'+L('today')+'</button>')+'</div>'+
     '<button class="hr-nav" type="button" data-act="dnext" aria-label="'+L('next')+'">'+icNext()+'</button></div>'+
@@ -943,7 +972,7 @@ function miniMonth(y,m){
   return '<section class="card mm"><button type="button" class="mm-h" data-act="gomonth" data-m="'+m+'">'+mname(m)+'</button><div class="mm-w">'+wdOrder().map(function(d){return '<span>'+DS[lang()][d]+'</span>'}).join('')+'</div><div class="mm-g">'+c+'</div></section>';
 }
 function viewYear(){
-  var y=ui.date.getFullYear(),h='<div class="yg">';
+  var y=ui.date.getFullYear(),h='<div class="yg" data-swipe="period">';
   for(var m=0;m<12;m++)h+=miniMonth(y,m);
   return h+'</div><section class="card">'+scopePanel('year',String(y),L('goalsYear',y),L('addPhYear'))+'</section>';
 }
@@ -956,7 +985,7 @@ function viewMonth(){
     c+='<button type="button" class="mc'+(k===TODAY?' today':k<TODAY?' past':'')+'" data-act="goday" data-date="'+k+'"><span class="mc-top"><span class="mc-n">'+d+'</span>'+(its.length?'<span class="mc-c">'+its.length+'</span>':'')+'</span><span class="mc-l">'+its.slice(0,2).map(function(x){return '<em'+(x.done?' class="d"':'')+'>'+esc(x.title)+'</em>'}).join('')+(its.length>2?'<em>+'+(its.length-2)+'</em>':'')+'</span></button>';
   }
   return '<section class="card">'+cdHTML(L('leftUntil',mname(m)),new Date(y,m,1),new Date(y,m+1,1))+'</section>'+
-    '<div class="mg">'+c+'</div>'+
+    '<div class="mg" data-swipe="period">'+c+'</div>'+
     '<section class="card">'+scopePanel('month',mk(ui.date),L('goalsMonth',mname(m)),L('addPhMonth'))+'</section>';
 }
 function viewWeek(){
@@ -968,11 +997,11 @@ function viewWeek(){
   }
   return '<section class="card">'+cdHTML(L('leftUntil',L('wWeek')),ws,we)+'</section>'+
     '<section class="card">'+scopePanel('week',dk(ws),L('goalsWeek'),L('addPhWeek'))+'</section>'+
-    '<div class="wk">'+h+'</div>';
+    '<div class="wk" data-swipe="period">'+h+'</div>';
 }
 function calPage(now){
   var tabs='<div class="tabs" role="tablist" style="grid-template-columns:repeat(3,1fr)">'+[['week','t_week'],['month','t_month'],['year','t_year']].map(function(v){return '<button type="button" class="tab" role="tab" data-act="calv" data-v="'+v[0]+'" aria-selected="'+(ui.cal===v[0])+'">'+L(v[1])+'</button>'}).join('')+'</div>';
-  var nav='<div class="dnav"><button class="ibtn" type="button" data-act="cprev" aria-label="'+L('prev')+'">'+icPrev()+'</button><h2>'+calNavTitle()+'</h2><button class="ibtn" type="button" data-act="cnext" aria-label="'+L('next')+'">'+icNext()+'</button><button class="ghost" type="button" data-act="today">'+L('today')+'</button></div>';
+  var nav='<div class="dnav" data-swipe="period"><button class="ibtn" type="button" data-act="cprev" aria-label="'+L('prev')+'">'+icPrev()+'</button><h2>'+calNavTitle()+'</h2><button class="ibtn" type="button" data-act="cnext" aria-label="'+L('next')+'">'+icNext()+'</button><button class="ghost" type="button" data-act="today">'+L('today')+'</button></div>';
   return bandHTML(now)+tabs+nav+(ui.cal==='year'?viewYear():ui.cal==='month'?viewMonth():viewWeek());
 }
 
@@ -1198,7 +1227,7 @@ function settingsPage(){
     '<div class="srow"><label for="st-ws">'+L('s_ws')+'</label><select class="inp" id="st-ws">'+wsO+'</select></div>'+
     '<div class="srow"><span class="lb">'+L('s_hours')+'</span><div class="row"><label class="fld">'+L('s_hs')+'<select id="st-hs">'+hsO+'</select></label><label class="fld">'+L('s_he')+'<select id="st-he">'+heO+'</select></label></div><p class="note">'+L('s_hoursNote')+'</p></div>'+
     '<div class="srow"><label for="st-al">'+L('s_alert')+'</label><select class="inp" id="st-al">'+alO+'</select><p class="note">'+(NATIVE?L('s_alNoteNative'):L('s_alNoteWeb'))+'</p><div id="s-native"></div></div>'+
-    '<div class="srow"><span class="lb">'+L('s_backup')+'</span><div class="acts"><button class="btn sec" type="button" data-act="bk-export" id="bk-ex"'+(NATIVE||!(window.claude&&window.claude.use)?' hidden':'')+'>'+L('s_export')+'</button><label class="btn sec" style="cursor:pointer">'+L('s_import')+'<input type="file" id="bk-im" accept=".json,application/json" hidden></label></div><p class="note" id="s-msg" role="status"></p></div>'+
+    '<div class="srow"><span class="lb">'+L('s_backup')+'</span><div class="acts"><button class="btn sec" type="button" data-act="bk-export" id="bk-ex">'+L('s_export')+'</button><label class="btn sec" style="cursor:pointer">'+L('s_import')+'<input type="file" id="bk-im" accept=".json,application/json" hidden></label></div><p class="note">'+L('s_bkNote')+'</p><p class="note" id="s-msg" role="status"></p></div>'+
     '<div class="srow"><div class="acts"><span class="save sdot" id="save" data-state="'+saveState+'" style="width:auto;height:auto;border-radius:99px;padding:5px 12px;color:var(--bg);font-size:13px"></span></div><p class="note">'+(DB?L('s_whereCloud'):L('s_whereLocal'))+'</p></div>'+
     '<div class="srow" id="acct-box"><span class="lb" style="color:var(--danger)">'+L('s_danger')+'</span><p class="note">'+L('s_delNote')+'</p><div class="acts"><button class="btn dng" type="button" data-act="acct-del">'+L('s_delBtn')+'</button></div></div>'+
     '</section>';
@@ -1471,7 +1500,12 @@ function render(){
   else h=settingsPage();
   pg.innerHTML=h;
   $('#bnav').innerHTML=navHTML();
-  if(ui.animate){pg.classList.remove('enter');void pg.offsetWidth;pg.classList.add('enter');ui.animate=false;window.scrollTo(0,0)}
+  if(ui.animate){
+    pg.classList.remove('enter','sl-next','sl-prev');void pg.offsetWidth;
+    if(ui.slide){pg.style.setProperty('--sx',(ui.slide>0?26:-26)+'px');pg.classList.add(ui.slide>0?'sl-next':'sl-prev');ui.slide=0}
+    else pg.classList.add('enter');
+    ui.animate=false;window.scrollTo(0,0)
+  }
   var fab=$('#fab'),show=false,label='';
   if(ui.page==='home'){show=ui.date>=strip(now)||dk(ui.date)>=TODAY;label=L('newDay')}
   else if(ui.page==='cal'){var sc=ui.cal==='week'?'week':ui.cal==='month'?'month':'year';show=!lockedScope(sc,sc==='week'?dk(wkStart(ui.date)):sc==='month'?mk(ui.date):String(ui.date.getFullYear()));label=L('newGoal')}
@@ -1549,6 +1583,65 @@ function quickAdd(form){
   var again=document.getElementById('qa-'+sc+'-'+key);if(again)again.focus();
 }
 function goTo(page,date){ui.page=page;if(date)ui.date=date;ui.animate=true;render()}
+
+/* ---------- swipe navigation (days + pages) ---------- */
+var swBlockT=0;
+function swipeBlockClick(){
+  var h=function(ev){ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',h,true)};
+  document.addEventListener('click',h,true);
+  clearTimeout(swBlockT);swBlockT=setTimeout(function(){document.removeEventListener('click',h,true)},450);
+}
+function swipeBlocked(el){
+  if(!el||!el.closest)return true;
+  return !!el.closest('input,textarea,select,option,label,[contenteditable="true"],.qa,.tl,#modal,#cfm,#earn');
+}
+function swipePeriod(dir){
+  if(ui.page==='home')shiftDate('day',dir);
+  else if(ui.page==='cal')shiftDate(ui.cal,dir);
+}
+function swipePage(dir){
+  var order=['home','cal','goals','stats','settings'],i=order.indexOf(ui.page);
+  if(i<0)i=0;
+  var n=i+dir;
+  if(n<0||n>=order.length)return false;
+  ui.page=order[n];ui.animate=true;ui.slide=dir;render();return true;
+}
+(function(){
+  var st=null,W=26;
+  function down(ev){
+    if(ev.pointerType==='mouse'&&ev.button!==0){st=null;return}
+    if(!started||$('#app').hidden||!$('#modal').hidden||!$('#splash').classList.contains('out')){st=null;return}
+    var el=ev.target;
+    if(swipeBlocked(el)){st=null;return}
+    if(ev.clientX<=W||ev.clientX>=window.innerWidth-W){st=null;return}
+    st={x:ev.clientX,y:ev.clientY,t:Date.now(),id:ev.pointerId,axis:0,period:!!(el.closest&&el.closest('[data-swipe="period"]'))};
+  }
+  function move(ev){
+    if(!st||ev.pointerId!==st.id)return;
+    var dx=ev.clientX-st.x,dy=ev.clientY-st.y;
+    if(!st.axis&&(Math.abs(dx)>10||Math.abs(dy)>10))st.axis=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y';
+  }
+  function up(ev){
+    if(!st||ev.pointerId!==st.id){st=null;return}
+    var s=st;st=null;
+    if(s.axis!=='x')return;
+    var dx=ev.clientX-s.x,dy=ev.clientY-s.y,ms=Date.now()-s.t;
+    if(Math.abs(dx)<52||Math.abs(dy)>Math.abs(dx)*0.85||ms>900)return;
+    var dir=dx<0?1:-1;
+    swipeBlockClick();
+    if(s.period)swipePeriod(dir);
+    else swipePage(dir);
+  }
+  document.addEventListener('pointerdown',down,{passive:true});
+  document.addEventListener('pointermove',move,{passive:true});
+  document.addEventListener('pointerup',up,{passive:true});
+  document.addEventListener('pointercancel',function(){st=null},{passive:true});
+})();
+function swipeTip(){
+  if(!S.core||S.core.swipeTip)return;
+  S.core.swipeTip=1;mark('core');
+  setTimeout(function(){toast(L('swipeTip'))},1200);
+}
 
 /* ---------- task modal ---------- */
 var M=null;
@@ -1821,13 +1914,41 @@ function searchGo(s,k){
 
 /* ---------- backup ---------- */
 function say(m){var el=$('#s-msg');if(el)el.textContent=m}
+function bkName(){return 'ayami-backup-'+TODAY+'.json'}
+function bkSaveWeb(data,name){
+  var blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;a.rel='noopener';a.style.display='none';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){try{URL.revokeObjectURL(url);if(a.parentNode)a.parentNode.removeChild(a)}catch(e){}},2000);
+}
+function nativePlatform(){
+  try{var c=window.Capacitor;return !!(c&&c.isNativePlatform&&c.isNativePlatform())}catch(e){return false}
+}
 async function exportBackup(){
+  var data=JSON.stringify(S),name=bkName();
+  if(nativePlatform()){
+    var C=window.Capacitor,FS=C.Plugins&&C.Plugins.Filesystem,SH=C.Plugins&&C.Plugins.Share;
+    if(FS&&SH){
+      try{
+        await FS.writeFile({path:name,data:data,directory:'CACHE',encoding:'utf8'});
+        var uri=await FS.getUri({path:name,directory:'CACHE'});
+        await SH.share({title:name,files:[uri.uri],dialogTitle:L('s_export')});
+        say(L('s_exOk'));return;
+      }catch(e){
+        var msg=String((e&&(e.errorMessage||e.message))||'');
+        if(/cancel/i.test(msg)){say(L('s_exCancel'));return}
+      }
+    }
+  }
   try{
-    var dl=await window.claude.use('downloads');
-    if(!dl){say(L('s_exNo'));return}
-    await dl.save({filename:'ayami-backup-'+TODAY+'.json',data:JSON.stringify(S)});
-    say(L('s_exOk'));
-  }catch(e){say(e&&e.code==='declined'?L('s_exCancel'):L('s_exFail'))}
+    if(window.claude&&window.claude.use){
+      var dl=await window.claude.use('downloads');
+      if(dl){await dl.save({filename:name,data:data});say(L('s_exOk'));return}
+    }
+  }catch(e){
+    if(e&&e.code==='declined'){say(L('s_exCancel'));return}
+  }
+  try{bkSaveWeb(data,name);say(L('s_exOk'))}catch(e){say(L('s_exFail'))}
 }
 function importBackup(file){
   if(!file)return;
@@ -1961,7 +2082,7 @@ function showOnboarding(){
 function enter(){
   started=true;
   $('#app').hidden=false;$('#bnav').hidden=false;
-  ui.animate=true;render();initNative();
+  ui.animate=true;render();initNative();swipeTip();
 }
 
 /* ---------- events ---------- */

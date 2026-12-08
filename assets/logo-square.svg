@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="مخطط أيامي">
+  <defs>
+    <linearGradient id="ayami-bg3" x1="120" y1="40" x2="960" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#23C6AE"/>
+      <stop offset=".5" stop-color="#0E7A6E"/>
+      <stop offset="1" stop-color="#08394B"/>
+    </linearGradient>
+    <radialGradient id="ayami-glow3" cx=".3" cy=".14" r=".82">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/>
+      <stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ayami-vig3" cx=".5" cy="1.08" r=".92">
+      <stop offset="0" stop-color="#02222B" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="#02222B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ayami-bg3)"/>
+  <rect width="1024" height="1024" fill="url(#ayami-glow3)"/>
+  <rect width="1024" height="1024" fill="url(#ayami-vig3)"/>
+  <circle cx="512" cy="512" r="300" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="68"/>
+  <circle cx="512" cy="512" r="300" fill="none" stroke="#FFFFFF" stroke-width="68" stroke-linecap="round" stroke-dasharray="1414 1885" transform="rotate(-90 512 512)"/>
+  <path d="M400 500l76 76 152-168" fill="none" stroke="#FFFFFF" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="212" cy="512" r="56" fill="#F7C05A" stroke="#08394B" stroke-width="18"/>
+</svg>
