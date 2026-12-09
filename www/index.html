@@ -266,6 +266,15 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .tg-cell:hover,.tg-cell:focus-visible{background:var(--surface2)}
 .tg-cell.today:hover{background:var(--accent-soft)}
 .tg-add{display:flex;align-items:center;justify-content:center;gap:5px;min-height:56px;min-width:120px;margin:4px;width:calc(100% - 8px);color:var(--accent);font-weight:600;font-size:13px;border:1px dashed var(--line);border-radius:10px}
+/* days on the side */
+.tbl-side thead th{min-width:124px}
+.tbl-side .tg-cell{min-width:124px}
+.tbl-side th.tg-row{min-width:112px;width:112px;padding:8px 10px}
+.tbl-side .tg-row.tg-day{padding-inline-end:26px}
+.tbl-side .tg-row.tg-day .tg-name{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.3}
+.tbl-side .tg-row.tg-day small{display:block;font-size:11.5px;color:var(--ink2);font-weight:400;margin-top:1px}
+.tbl-side tr.tbl-dayrow.today>th.tg-row{background:var(--accent-soft)}
+.tbl-side tr.tbl-dayrow.today .tg-name{color:var(--accent)}
 .tbl-foot{display:flex;gap:8px;flex-wrap:wrap}
 
 /* year grid */
@@ -568,14 +577,14 @@ ob_err:'اكتب اسمك بالعربي وبالإنجليزي، الاتنين
 g_morning:'صباح الخير',g_noon:'نهارك سعيد',g_eve:'مساء الخير',g_night:'أهلًا بيك',
 n_home:'اليوم',n_cal:'التقويم',n_goals:'الأهداف',n_stats:'إحصائيات',n_set:'الإعدادات',
 n_tbl:'الجدول',
-tbl_title:'جدول الأسبوع',tbl_sub:'حدّد الأعمدة والصفوف اللي تناسبك، وضيف اللي تحبه. النهارده بيتعلّم لوحده.',
+tbl_title:'جدول الأسبوع',tbl_sub:'رتّب أيامك والوقت اللي يناسبك، وضيف اللي تحبه. النهارده بيتعلّم لوحده.',
 tbl_today:'النهارده في الجدول',tbl_todayEmpty:'مفيش حاجة متسجلة النهارده في الجدول.',tbl_noToday:'مفيش عمود متعلّم عليه إنه النهارده. علّم يوم على عمود من أعمدة الجدول.',
-tbl_next:'اللي جاي',tbl_edit:'تعديل الجدول',tbl_done:'تم',tbl_addCol:'عمود جديد',tbl_addRow:'صف جديد',
+tbl_next:'اللي جاي',tbl_edit:'تعديل الجدول',tbl_done:'تم',tbl_addDay:'يوم جديد',tbl_addSlot:'وقت جديد',tbl_axisRows:'الأيام على الجنب',tbl_axisCols:'الأيام فوق',
 tbl_name:'الاسم',tbl_day:'اليوم',tbl_noDay:'من غير يوم',
-tbl_newCol:'عمود جديد',tbl_newRow:'صف جديد',tbl_editCol:'تعديل العمود',tbl_editRow:'تعديل الصف',
-tbl_delCol:'أحذف العمود ده وكل اللي فيه؟',tbl_delRow:'أحذف الصف ده وكل اللي فيه؟',tbl_gotoday:'روح للنهارده',
+tbl_newDay:'يوم جديد',tbl_newSlot:'وقت جديد',tbl_editDay:'تعديل اليوم',tbl_editSlot:'تعديل الوقت',
+tbl_delDay:'أحذف اليوم ده وكل اللي فيه؟',tbl_delSlot:'أحذف الوقت ده وكل اللي فيه؟',tbl_gotoday:'روح للنهارده',
 tbl_addItem:'حاجة جديدة',tbl_itemPh:'اكتب اللي عايزه في الخانة دي',tbl_cellEmpty:'الخانة دي فاضية. ضيف أول حاجة.',tbl_tapAdd:'اضغط للإضافة',
-tbl_empty:'الجدول فاضي. ضيف عمود وصف وابدأ.',tbl_morning:'الصبح',tbl_afternoon:'بعد الظهر',tbl_evening:'بالليل',
+tbl_empty:'الجدول فاضي. ضيف يوم ووقت وابدأ.',tbl_morning:'الصبح',tbl_afternoon:'بعد الظهر',tbl_evening:'بالليل',
 v_day:'يوم',v_week:'أسبوع',v_month:'شهر',v_year:'سنة',
 t_week:'الأسبوع',t_month:'الشهر',t_year:'السنة',
 today:'اليوم',prev:'السابق',next:'التالي',close:'إغلاق',cancel:'إلغاء',save:'حفظ',done:'تم',add:'إضافة',
@@ -644,14 +653,14 @@ ob_err:'Enter your name in both Arabic and English. Both are required.',s_danger
 g_morning:'Good morning',g_noon:'Good afternoon',g_eve:'Good evening',g_night:'Hello',
 n_home:'Today',n_cal:'Calendar',n_goals:'Goals',n_stats:'Stats',n_set:'Settings',
 n_tbl:'Table',
-tbl_title:'Weekly table',tbl_sub:'Set up the columns and rows that suit you, then fill them in. Today is highlighted automatically.',
+tbl_title:'Weekly table',tbl_sub:'Arrange your days and time slots the way you like, then fill them in. Today is highlighted automatically.',
 tbl_today:'Today in the table',tbl_todayEmpty:'Nothing is scheduled for today in the table.',tbl_noToday:'No column is marked as today. Pick a day for one of the columns.',
-tbl_next:'Next',tbl_edit:'Edit table',tbl_done:'Done',tbl_addCol:'New column',tbl_addRow:'New row',
+tbl_next:'Next',tbl_edit:'Edit table',tbl_done:'Done',tbl_addDay:'New day',tbl_addSlot:'New time',tbl_axisRows:'Days on the side',tbl_axisCols:'Days on top',
 tbl_name:'Name',tbl_day:'Day',tbl_noDay:'No day',
-tbl_newCol:'New column',tbl_newRow:'New row',tbl_editCol:'Edit column',tbl_editRow:'Edit row',
-tbl_delCol:'Delete this column and everything in it?',tbl_delRow:'Delete this row and everything in it?',tbl_gotoday:'Go to today',
+tbl_newDay:'New day',tbl_newSlot:'New time',tbl_editDay:'Edit day',tbl_editSlot:'Edit time',
+tbl_delDay:'Delete this day and everything in it?',tbl_delSlot:'Delete this time slot and everything in it?',tbl_gotoday:'Go to today',
 tbl_addItem:'New item',tbl_itemPh:'Type what you want in this cell',tbl_cellEmpty:'This cell is empty. Add the first item.',tbl_tapAdd:'Tap to add',
-tbl_empty:'The table is empty. Add a column and a row to start.',tbl_morning:'Morning',tbl_afternoon:'Afternoon',tbl_evening:'Evening',
+tbl_empty:'The table is empty. Add a day and a time to start.',tbl_morning:'Morning',tbl_afternoon:'Afternoon',tbl_evening:'Evening',
 v_day:'Day',v_week:'Week',v_month:'Month',v_year:'Year',
 t_week:'Week',t_month:'Month',t_year:'Year',
 today:'Today',prev:'Previous',next:'Next',close:'Close',cancel:'Cancel',save:'Save',done:'Done',add:'Add',
@@ -786,6 +795,7 @@ var IC={
   chart:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',22),
   gear:sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',22),
   tbl:sv('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/>',22),
+  swap:sv('<path d="M3 8h13l-3-3M21 16H8l3 3"/>',18,2),
   star:sv('<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',20),
   flame:sv('<path d="M12 22c4 0 7-2.8 7-6.8 0-3-1.8-5-3.4-6.8-.5 1.4-1.4 2.2-2.4 2.6C13.6 7.6 12.4 4.6 10 2c0 4-5 6.2-5 12.2C5 19.2 8 22 12 22z"/>',20),
   chevL:sv('<path d="M15 5l-7 7 7 7"/>',20),
@@ -1019,7 +1029,7 @@ function tblS(){
     var cols=[],rows=[],i;
     for(i=0;i<7;i++){var dw=(WS()+i)%7;cols.push({id:uid(),name:dname(dw),dow:dw})}
     rows=[{id:uid(),name:L('tbl_morning')},{id:uid(),name:L('tbl_afternoon')},{id:uid(),name:L('tbl_evening')}];
-    t=S.core.tbl={cols:cols,rows:rows,cells:{}};created=true;
+    t=S.core.tbl={cols:cols,rows:rows,cells:{},axis:'dowRows'};created=true;
   }
   t.cells=t.cells||{};
   if(created)mark('core');
@@ -1029,8 +1039,69 @@ function tblFind(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)retur
 function tblNorm(s){return String(s==null?'':s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
 function tblCell(t,r,c){return t.cells[r+'|'+c]||[]}
 function tblTodayCol(t,now){var d=(now||new Date()).getDay(),out=null;t.cols.forEach(function(c){if(!out&&+c.dow===d)out=c});return out}
+/* layout: days on the side (default) or days on top */
+function tblAxis(t){return t&&t.axis==='dowCols'?'dowCols':'dowRows'}
+function tblItems(its){
+  return its.length?its.slice(0,3).map(function(x){return '<span class="'+(x.d?'done':'')+'">'+esc(x.t)+'</span>'}).join('')+(its.length>3?'<span class="more">+'+(its.length-3)+'</span>':''):'<span class="more">'+L('tbl_tapAdd')+'</span>';
+}
+function tblCellBtn(t,r,c,today){
+  return '<button type="button" class="tg-cell'+(+c.dow===today?' today':'')+'" data-act="tbl-cell" data-r="'+r.id+'" data-c="'+c.id+'">'+tblItems(tblCell(t,r.id,c.id))+'</button>';
+}
+function tblColHead(c,today){
+  var isT=+c.dow===today,sub=(+c.dow>=0?dname(+c.dow):L('tbl_noDay')),dup=tblNorm(c.name)===tblNorm(sub);
+  return '<th class="tg-col-cell'+(isT?' today':'')+'" data-col="'+c.id+'"><div class="tg-col'+(isT?' today':'')+'">'+
+    (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delcol" data-id="'+c.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
+    '<button class="tg-name" type="button" data-act="tbl-col" data-id="'+c.id+'">'+esc(c.name)+'</button>'+
+    (dup?'':'<small>'+sub+'</small>')+'</div></th>';
+}
+function tblRowHead(r){
+  return '<th class="tg-row"><div class="tg-row">'+
+    (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delrow" data-id="'+r.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
+    '<button class="tg-name" type="button" data-act="tbl-row" data-id="'+r.id+'">'+esc(r.name)+'</button></div></th>';
+}
+function tblSlotHead(r){
+  return '<th class="tg-col-cell"><div class="tg-col">'+
+    (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delrow" data-id="'+r.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
+    '<button class="tg-name" type="button" data-act="tbl-row" data-id="'+r.id+'">'+esc(r.name)+'</button></div></th>';
+}
+function tblDayHead(c,today){
+  var isT=+c.dow===today,sub=(+c.dow>=0?dname(+c.dow):L('tbl_noDay')),dup=tblNorm(c.name)===tblNorm(sub);
+  return '<th class="tg-row"><div class="tg-row tg-day">'+
+    (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delcol" data-id="'+c.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
+    '<button class="tg-name" type="button" data-act="tbl-col" data-id="'+c.id+'">'+esc(c.name)+'</button>'+
+    (dup?'':'<small>'+sub+'</small>')+'</div></th>';
+}
+function tblTable(t,today){
+  var axis=tblAxis(t),tb;
+  if(axis==='dowRows'){
+    tb='<div class="tbl-wrap tbl-side"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
+    t.rows.forEach(function(r){tb+=tblSlotHead(r)});
+    if(ui.tblEdit)tb+='<th class="tg-addcell"><button class="tg-add" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addSlot')+'</span></button></th>';
+    tb+='</tr></thead><tbody>';
+    t.cols.forEach(function(c){
+      tb+='<tr class="tbl-dayrow'+(+c.dow===today?' today':'')+'">'+tblDayHead(c,today);
+      t.rows.forEach(function(r){tb+='<td>'+tblCellBtn(t,r,c,today)+'</td>'});
+      if(ui.tblEdit)tb+='<td></td>';
+      tb+='</tr>';
+    });
+    tb+='</tbody></table></div>';
+    return tb;
+  }
+  tb='<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
+  t.cols.forEach(function(c){tb+=tblColHead(c,today)});
+  if(ui.tblEdit)tb+='<th class="tg-addcell"><button class="tg-add" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addDay')+'</span></button></th>';
+  tb+='</tr></thead><tbody>';
+  t.rows.forEach(function(r){
+    tb+='<tr>'+tblRowHead(r);
+    t.cols.forEach(function(c){tb+='<td>'+tblCellBtn(t,r,c,today)+'</td>'});
+    if(ui.tblEdit)tb+='<td></td>';
+    tb+='</tr>';
+  });
+  tb+='</tbody></table></div>';
+  return tb;
+}
 function tblHTML(now){
-  var t=tblS(),dt=now||new Date(),today=dt.getDay(),tc=tblTodayCol(t,dt),sumItems=[];
+  var t=tblS(),dt=now||new Date(),today=dt.getDay(),tc=tblTodayCol(t,dt),axis=tblAxis(t),sumItems=[];
   if(tc)t.rows.forEach(function(r){tblCell(t,r.id,tc.id).forEach(function(it){sumItems.push({r:r.name,it:it})})});
   var nx=-1,i;
   for(i=0;i<sumItems.length;i++){if(!sumItems[i].it.d){nx=i;break}}
@@ -1042,47 +1113,30 @@ function tblHTML(now){
   }).join('')+'</ul>';
   var head='<div class="tbl-head"><div><h2>'+L('tbl_title')+'</h2><p class="note">'+L('tbl_sub')+'</p></div><div class="acts">'+
     (tc?'<button class="btn sec sm" type="button" data-act="tbl-gotoday">'+L('tbl_gotoday')+'</button>':'')+
+    '<button class="btn sec sm" type="button" data-act="tbl-axis" aria-pressed="'+(axis==='dowRows')+'">'+IC.swap+'<span>'+(axis==='dowRows'?L('tbl_axisCols'):L('tbl_axisRows'))+'</span></button>'+
     '<button class="btn sec sm" type="button" data-act="tbl-edit" aria-pressed="'+!!ui.tblEdit+'">'+(ui.tblEdit?IC.check+'<span>'+L('tbl_done')+'</span>':L('tbl_edit'))+'</button>'+
     '</div></div>';
   if(!t.cols.length&&!t.rows.length)return head+'<section class="card"><p class="empty">'+L('tbl_empty')+'</p><div class="tbl-foot">'+
-    '<button class="btn sec sm" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addCol')+'</span></button>'+
-    '<button class="btn sec sm" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addRow')+'</span></button></div></section>'+
+    '<button class="btn sec sm" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addDay')+'</span></button>'+
+    '<button class="btn sec sm" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addSlot')+'</span></button></div></section>'+
     '<section class="card"><div class="sec-h"><h3>'+L('tbl_today')+'</h3><small>'+dname(today)+'</small></div>'+sum+'</section>';
-  var tb='<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
-  t.cols.forEach(function(c){
-    var isT=+c.dow===today,sub=(+c.dow>=0?dname(+c.dow):L('tbl_noDay')),dup=tblNorm(c.name)===tblNorm(sub);
-    tb+='<th class="tg-col-cell'+(isT?' today':'')+'" data-col="'+c.id+'"><div class="tg-col'+(isT?' today':'')+'">'+
-      (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delcol" data-id="'+c.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
-      '<button class="tg-name" type="button" data-act="tbl-col" data-id="'+c.id+'">'+esc(c.name)+'</button>'+
-      (dup?'':'<small>'+sub+'</small>')+'</div></th>';
-  });
-  if(ui.tblEdit)tb+='<th class="tg-addcell"><button class="tg-add" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addCol')+'</span></button></th>';
-  tb+='</tr></thead><tbody>';
-  t.rows.forEach(function(r){
-    tb+='<tr><th class="tg-row"><div class="tg-row">'+
-      (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delrow" data-id="'+r.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
-      '<button class="tg-name" type="button" data-act="tbl-row" data-id="'+r.id+'">'+esc(r.name)+'</button></div></th>';
-    t.cols.forEach(function(c){
-      var its=tblCell(t,r.id,c.id);
-      tb+='<td><button type="button" class="tg-cell'+(+c.dow===today?' today':'')+'" data-act="tbl-cell" data-r="'+r.id+'" data-c="'+c.id+'">'+
-        (its.length?its.slice(0,3).map(function(x){return '<span class="'+(x.d?'done':'')+'">'+esc(x.t)+'</span>'}).join('')+(its.length>3?'<span class="more">+'+(its.length-3)+'</span>':''):'<span class="more">'+L('tbl_tapAdd')+'</span>')+
-        '</button></td>';
-    });
-    if(ui.tblEdit)tb+='<td></td>';
-    tb+='</tr>';
-  });
-  tb+='</tbody></table></div>';
   return head+
     '<section class="card"><div class="sec-h"><h3>'+L('tbl_today')+'</h3><small>'+dname(today)+'</small></div>'+sum+'</section>'+
-    '<section class="card" style="padding:10px">'+tb+(ui.tblEdit?'<div class="tbl-foot" style="margin-top:10px"><button class="btn sec sm" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addRow')+'</span></button></div>':'')+'</section>';
+    '<section class="card" style="padding:10px">'+tblTable(t,today)+
+    (ui.tblEdit?'<div class="tbl-foot" style="margin-top:10px">'+(axis==='dowRows'?
+      '<button class="btn sec sm" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addDay')+'</span></button>':
+      '<button class="btn sec sm" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addSlot')+'</span></button>')+'</div>':'')+
+    '</section>';
 }
 function tblGoToday(){
-  var t=tblS(),c=tblTodayCol(t,new Date()),el=c?document.querySelector('.tbl [data-col="'+c.id+'"]'):null;
-  if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){el.scrollIntoView()}
+  var t=tblS(),c=tblTodayCol(t,new Date());if(!c)return;
+  var side=tblAxis(t)==='dowRows';
+  var el=side?document.querySelector('.tbl tr.tbl-dayrow.today'):document.querySelector('.tbl [data-col="'+c.id+'"]');
+  if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',block:side?'center':'nearest',inline:side?'nearest':'center'})}catch(e){el.scrollIntoView()}
 }
 function tblDel(kind,id){
   var t=tblS();
-  if(!confirm(kind==='col'?L('tbl_delCol'):L('tbl_delRow')))return;
+  if(!confirm(kind==='col'?L('tbl_delDay'):L('tbl_delSlot')))return;
   var k;
   if(kind==='col'){t.cols=t.cols.filter(function(c){return c.id!==id});for(k in t.cells){if(k.split('|')[1]===id)delete t.cells[k]}}
   else{t.rows=t.rows.filter(function(r){return r.id!==id});for(k in t.cells){if(k.split('|')[0]===id)delete t.cells[k]}}
@@ -1094,9 +1148,9 @@ function drawCell(){
   if(!TB)return;
   var t=tblS(),row=tblFind(t.rows,TB.r),col=tblFind(t.cols,TB.c);
   if(!row||!col){TB=null;closeModal();return}
-  var its=tblCell(t,TB.r,TB.c);
+  var its=tblCell(t,TB.r,TB.c),tt=tblAxis(t)==='dowRows'?col.name+' · '+row.name:row.name+' · '+col.name;
   $('#sheet').innerHTML='<form id="cellf" novalidate><div style="display:flex;flex-direction:column;gap:14px">'+
-    '<div class="sh-h"><h2 id="m-title">'+esc(row.name)+' · '+esc(col.name)+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
+    '<div class="sh-h"><h2 id="m-title">'+esc(tt)+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
     (its.length?'<ul class="list">'+its.map(function(x){
       return '<li class="it'+(x.d?' done':'')+'"><button class="chk" type="button" data-act="tbl-tog" data-i="'+x.id+'" aria-pressed="'+!!x.d+'" aria-label="'+(x.d?L('f_done'):L('f_todo'))+'">'+IC.check+'</button>'+
         '<span class="it-t" style="flex:1;min-width:0;padding-top:2px">'+esc(x.t)+'</span>'+
@@ -1113,7 +1167,7 @@ function openCol(id){
   var days='<option value="-1">'+L('tbl_noDay')+'</option>';
   wdOrder().forEach(function(d){days+='<option value="'+d+'"'+(c&&+c.dow===d?' selected':'')+'>'+dname(d)+'</option>'});
   $('#sheet').innerHTML='<form id="colf" novalidate><div style="display:flex;flex-direction:column;gap:14px">'+
-    '<div class="sh-h"><h2 id="m-title">'+(c?L('tbl_editCol'):L('tbl_newCol'))+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
+    '<div class="sh-h"><h2 id="m-title">'+(c?L('tbl_editDay'):L('tbl_newDay'))+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
     '<label class="fld">'+L('tbl_name')+'<input type="text" id="tb-name" maxlength="40" value="'+esc(c?c.name:'')+'" autocomplete="off"></label>'+
     '<label class="fld">'+L('tbl_day')+'<select id="tb-dow">'+days+'</select></label>'+
     '<div class="acts"><button class="btn" type="submit">'+L('save')+'</button><button class="btn sec" type="button" data-act="close">'+L('cancel')+'</button>'+(c?'<span class="sp"></span><button class="btn dng" type="button" data-act="tbl-delcol" data-id="'+c.id+'">'+L('del')+'</button>':'')+'</div>'+
@@ -1124,7 +1178,7 @@ function openCol(id){
 function openRow(id){
   var t=tblS(),r=id?tblFind(t.rows,id):null;TB={row:id||''};
   $('#sheet').innerHTML='<form id="rowf" novalidate><div style="display:flex;flex-direction:column;gap:14px">'+
-    '<div class="sh-h"><h2 id="m-title">'+(r?L('tbl_editRow'):L('tbl_newRow'))+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
+    '<div class="sh-h"><h2 id="m-title">'+(r?L('tbl_editSlot'):L('tbl_newSlot'))+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
     '<label class="fld">'+L('tbl_name')+'<input type="text" id="tb-name" maxlength="40" value="'+esc(r?r.name:'')+'" autocomplete="off"></label>'+
     '<div class="acts"><button class="btn" type="submit">'+L('save')+'</button><button class="btn sec" type="button" data-act="close">'+L('cancel')+'</button>'+(r?'<span class="sp"></span><button class="btn dng" type="button" data-act="tbl-delrow" data-id="'+r.id+'">'+L('del')+'</button>':'')+'</div>'+
     '</div></form>';
@@ -2354,6 +2408,7 @@ document.addEventListener('click',function(ev){
     var mins=Math.round(((ev.clientY-r.top)/H*60+hs*60)/15)*15;mins=Math.max(0,Math.min(1425,mins));
     openTask({scope:'day',date:pk(el.dataset.date),tm:fromMin(mins)});
   }
+  else if(a==='tbl-axis'){var ta=tblS();ta.axis=tblAxis(ta)==='dowRows'?'dowCols':'dowRows';mark('core');render()}
   else if(a==='tbl-edit'){ui.tblEdit=!ui.tblEdit;render()}
   else if(a==='tbl-addcol')openCol('');
   else if(a==='tbl-addrow')openRow('');
