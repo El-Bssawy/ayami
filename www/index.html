@@ -134,8 +134,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* bottom nav */
 #bnav{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.bn{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 8px}
-.bn button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:var(--ink2);font-size:11.5px;font-weight:500}
+.bn{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 6px 8px}
+.bn button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:14px;color:var(--ink2);font-size:11px;font-weight:500}
 .bn button[aria-current="page"]{color:var(--accent);background:var(--accent-soft);font-weight:600}
 .fab{position:fixed;inset-inline-end:max(16px,env(safe-area-inset-left,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));height:52px;padding-inline:20px 18px;border-radius:99px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;gap:8px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.28);z-index:25}
 #toast{position:fixed;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:420px;z-index:60;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;text-align:center;font-size:14px;animation:rise .25s ease both}
@@ -230,6 +230,43 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .qa input{flex:1;min-width:0;padding:10px 13px;border-radius:13px;border:1px solid var(--line);background:var(--surface)}
 .qa input::placeholder{color:var(--ink2)}
 .qa-b{width:42px;border-radius:13px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+
+/* table page */
+.tbl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tbl-head h2{font-size:24px;line-height:1.2}
+.tbl-head .acts{flex:none}
+.tbl-sum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tbl-sum li{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:12px;background:var(--surface2);border:1px solid transparent;font-size:14px}
+.tbl-sum li.nxt{border-color:var(--accent);background:var(--accent-soft)}
+.tbl-sum .ts-r{font-size:12px;color:var(--ink2);min-width:76px;flex:none}
+.tbl-sum .ts-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.tbl-sum li.done .ts-t{text-decoration:line-through;color:var(--ink2)}
+.tbl-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:14px}
+.tbl th,.tbl td{padding:0;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);vertical-align:top;background:var(--surface)}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.tbl th:last-child,.tbl td:last-child{border-inline-end:0}
+.tbl thead th{background:var(--surface2);min-width:132px}
+.tbl thead th.tg-col-cell{padding:0;min-width:132px}
+.tbl thead th.tg-addcell{padding:0;min-width:124px}
+.tbl th.tg-corner{min-width:96px;width:96px;position:sticky;inset-inline-start:0;z-index:3;background:var(--surface2)}
+.tbl th.tg-row{position:sticky;inset-inline-start:0;z-index:2;min-width:96px;width:96px;text-align:start;padding:8px 9px;font-weight:600;background:var(--surface)}
+.tg-col{padding:7px 8px;display:flex;flex-direction:column;gap:1px;position:relative;min-height:44px;height:100%;justify-content:center}
+.tg-col.today{background:var(--accent-soft)}
+.tg-col .tg-name{font-family:var(--font-display);font-weight:700;font-size:15px;text-align:start;line-height:1.25;overflow-wrap:anywhere}
+.tg-col small{display:block;font-size:11.5px;color:var(--ink2);font-weight:400}
+.tg-col .tg-x,.tg-row .tg-x{position:absolute;inset-inline-end:2px;top:2px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:var(--danger);background:var(--danger-soft);z-index:1}
+.tg-row{position:relative}
+.tg-row .tg-name{font-weight:600;font-size:13.5px;text-align:start;max-width:100%;overflow-wrap:anywhere}
+.tg-cell{display:block;width:100%;min-width:132px;min-height:56px;padding:7px 9px;text-align:start;font-size:12.5px;line-height:1.4;color:var(--ink)}
+.tg-cell span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg-cell span.done{text-decoration:line-through;color:var(--ink2)}
+.tg-cell .more{font-size:11.5px;color:var(--ink2)}
+.tg-cell.today{background:var(--accent-soft)}
+.tg-cell:hover,.tg-cell:focus-visible{background:var(--surface2)}
+.tg-cell.today:hover{background:var(--accent-soft)}
+.tg-add{display:flex;align-items:center;justify-content:center;gap:5px;min-height:56px;min-width:120px;margin:4px;width:calc(100% - 8px);color:var(--accent);font-weight:600;font-size:13px;border:1px dashed var(--line);border-radius:10px}
+.tbl-foot{display:flex;gap:8px;flex-wrap:wrap}
 
 /* year grid */
 .yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -530,6 +567,15 @@ ob_hint:'هيظهر اسمك باللغة اللي تختارها، وتقدر �
 ob_err:'اكتب اسمك بالعربي وبالإنجليزي، الاتنين مطلوبين.',s_danger:'حذف الحساب',s_delNote:'بيمسح اسمك وكل مهامك وإعداداتك من هذا الجهاز ومن حسابك نهائيًا، وبترجع لشاشة البداية.',s_delBtn:'حذف حسابي وبياناتي',s_delConfirm:'هل أنت متأكد؟ مش هتقدر ترجّع بياناتك بعد الحذف.',s_delYes:'نعم، احذف كل شيء',s_deleting:'جاري الحذف…',s_delFail:'تعذر حذف بياناتك من الحساب. تأكد من الاتصال وحاول تاني.',ob_onlyAr:'اكتب هنا بحروف عربية فقط.',ob_onlyEn:'اكتب هنا بحروف إنجليزية فقط.',
 g_morning:'صباح الخير',g_noon:'نهارك سعيد',g_eve:'مساء الخير',g_night:'أهلًا بيك',
 n_home:'اليوم',n_cal:'التقويم',n_goals:'الأهداف',n_stats:'إحصائيات',n_set:'الإعدادات',
+n_tbl:'الجدول',
+tbl_title:'جدول الأسبوع',tbl_sub:'حدّد الأعمدة والصفوف اللي تناسبك، وضيف اللي تحبه. النهارده بيتعلّم لوحده.',
+tbl_today:'النهارده في الجدول',tbl_todayEmpty:'مفيش حاجة متسجلة النهارده في الجدول.',tbl_noToday:'مفيش عمود متعلّم عليه إنه النهارده. علّم يوم على عمود من أعمدة الجدول.',
+tbl_next:'اللي جاي',tbl_edit:'تعديل الجدول',tbl_done:'تم',tbl_addCol:'عمود جديد',tbl_addRow:'صف جديد',
+tbl_name:'الاسم',tbl_day:'اليوم',tbl_noDay:'من غير يوم',
+tbl_newCol:'عمود جديد',tbl_newRow:'صف جديد',tbl_editCol:'تعديل العمود',tbl_editRow:'تعديل الصف',
+tbl_delCol:'أحذف العمود ده وكل اللي فيه؟',tbl_delRow:'أحذف الصف ده وكل اللي فيه؟',tbl_gotoday:'روح للنهارده',
+tbl_addItem:'حاجة جديدة',tbl_itemPh:'اكتب اللي عايزه في الخانة دي',tbl_cellEmpty:'الخانة دي فاضية. ضيف أول حاجة.',tbl_tapAdd:'اضغط للإضافة',
+tbl_empty:'الجدول فاضي. ضيف عمود وصف وابدأ.',tbl_morning:'الصبح',tbl_afternoon:'بعد الظهر',tbl_evening:'بالليل',
 v_day:'يوم',v_week:'أسبوع',v_month:'شهر',v_year:'سنة',
 t_week:'الأسبوع',t_month:'الشهر',t_year:'السنة',
 today:'اليوم',prev:'السابق',next:'التالي',close:'إغلاق',cancel:'إلغاء',save:'حفظ',done:'تم',add:'إضافة',
@@ -597,6 +643,15 @@ ob_hint:'Your name shows in the language you pick. You can change it later in Se
 ob_err:'Enter your name in both Arabic and English. Both are required.',s_danger:'Delete account',s_delNote:'Permanently erases your name, all tasks and settings from this device and from your account, and returns to the start screen.',s_delBtn:'Delete my account and data',s_delConfirm:"Are you sure? You can't get your data back after deleting.",s_delYes:'Yes, delete everything',s_deleting:'Deleting…',s_delFail:"Couldn't delete your data from the account. Check your connection and try again.",ob_onlyAr:'Use Arabic letters only here.',ob_onlyEn:'Use English letters only here.',
 g_morning:'Good morning',g_noon:'Good afternoon',g_eve:'Good evening',g_night:'Hello',
 n_home:'Today',n_cal:'Calendar',n_goals:'Goals',n_stats:'Stats',n_set:'Settings',
+n_tbl:'Table',
+tbl_title:'Weekly table',tbl_sub:'Set up the columns and rows that suit you, then fill them in. Today is highlighted automatically.',
+tbl_today:'Today in the table',tbl_todayEmpty:'Nothing is scheduled for today in the table.',tbl_noToday:'No column is marked as today. Pick a day for one of the columns.',
+tbl_next:'Next',tbl_edit:'Edit table',tbl_done:'Done',tbl_addCol:'New column',tbl_addRow:'New row',
+tbl_name:'Name',tbl_day:'Day',tbl_noDay:'No day',
+tbl_newCol:'New column',tbl_newRow:'New row',tbl_editCol:'Edit column',tbl_editRow:'Edit row',
+tbl_delCol:'Delete this column and everything in it?',tbl_delRow:'Delete this row and everything in it?',tbl_gotoday:'Go to today',
+tbl_addItem:'New item',tbl_itemPh:'Type what you want in this cell',tbl_cellEmpty:'This cell is empty. Add the first item.',tbl_tapAdd:'Tap to add',
+tbl_empty:'The table is empty. Add a column and a row to start.',tbl_morning:'Morning',tbl_afternoon:'Afternoon',tbl_evening:'Evening',
 v_day:'Day',v_week:'Week',v_month:'Month',v_year:'Year',
 t_week:'Week',t_month:'Month',t_year:'Year',
 today:'Today',prev:'Previous',next:'Next',close:'Close',cancel:'Cancel',save:'Save',done:'Done',add:'Add',
@@ -730,6 +785,7 @@ var IC={
   target:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',22),
   chart:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',22),
   gear:sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',22),
+  tbl:sv('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/>',22),
   star:sv('<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',20),
   flame:sv('<path d="M12 22c4 0 7-2.8 7-6.8 0-3-1.8-5-3.4-6.8-.5 1.4-1.4 2.2-2.4 2.6C13.6 7.6 12.4 4.6 10 2c0 4-5 6.2-5 12.2C5 19.2 8 22 12 22z"/>',20),
   chevL:sv('<path d="M15 5l-7 7 7 7"/>',20),
@@ -852,7 +908,7 @@ function dayStat(dt){var k=dk(dt);if(dsCache[k])return dsCache[k];var its=dayIte
 var pctOf=function(d,n){return n?Math.round(d/n*100):0};
 
 /* ---------- ui state ---------- */
-var ui={selmode:false,sel:{},page:'home',cal:'month',date:strip(new Date()),filter:'all',swk:0,syr:new Date().getFullYear(),animate:false};
+var ui={selmode:false,sel:{},page:'home',cal:'month',date:strip(new Date()),filter:'all',swk:0,syr:new Date().getFullYear(),animate:false,tblEdit:false};
 var started=false;
 
 /* ---------- html builders ---------- */
@@ -909,8 +965,9 @@ function headerHTML(){
     '<button class="ibtn" type="button" data-act="lang" aria-label="'+L('switchLang')+'">'+(lang()==='ar'?'EN':'ع')+'</button>'+
     '<button class="ibtn" type="button" id="b-theme" data-act="theme" aria-label="'+L('toggleTheme')+'">'+(effTheme()==='dark'?IC.sun:IC.moon)+'</button></div>';
 }
+function pageOrder(){return ['home','tbl','cal','goals','stats','settings']}
 function navHTML(){
-  var items=[['home','n_home',IC.home],['cal','n_cal',IC.cal],['goals','n_goals',IC.target],['stats','n_stats',IC.chart],['settings','n_set',IC.gear]];
+  var items=[['home','n_home',IC.home],['tbl','n_tbl',IC.tbl],['cal','n_cal',IC.cal],['goals','n_goals',IC.target],['stats','n_stats',IC.chart],['settings','n_set',IC.gear]];
   return '<div class="bn">'+items.map(function(x){return '<button type="button" data-act="page" data-p="'+x[0]+'"'+(ui.page===x[0]?' aria-current="page"':'')+'>'+x[2]+'<span>'+L(x[1])+'</span></button>'}).join('')+'</div>';
 }
 
@@ -953,6 +1010,126 @@ function timelineHTML(dt,items,lock){
   });
   var now=dk(dt)===TODAY?'<i class="nowline" id="nowline" data-hs="'+hs+'" data-h="'+H+'" data-rows="'+rows+'"></i>':'';
   return '<div class="tlw">'+(lock?'':'<p class="tl-hint">'+L('tlHint')+'</p>')+'<div class="tl'+(lock?'':' canadd')+'" '+(lock?'':'data-act="tl" ')+'data-hs="'+hs+'" data-h="'+H+'" data-date="'+dk(dt)+'" style="--rows:'+rows+';--hh:'+H+'px">'+labels+blocks+now+'</div></div>';
+}
+
+/* ----- table (الجدول) ----- */
+function tblS(){
+  var t=S.core.tbl,created=false;
+  if(!t||!Array.isArray(t.cols)||!Array.isArray(t.rows)){
+    var cols=[],rows=[],i;
+    for(i=0;i<7;i++){var dw=(WS()+i)%7;cols.push({id:uid(),name:dname(dw),dow:dw})}
+    rows=[{id:uid(),name:L('tbl_morning')},{id:uid(),name:L('tbl_afternoon')},{id:uid(),name:L('tbl_evening')}];
+    t=S.core.tbl={cols:cols,rows:rows,cells:{}};created=true;
+  }
+  t.cells=t.cells||{};
+  if(created)mark('core');
+  return t;
+}
+function tblFind(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null}
+function tblNorm(s){return String(s==null?'':s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
+function tblCell(t,r,c){return t.cells[r+'|'+c]||[]}
+function tblTodayCol(t,now){var d=(now||new Date()).getDay(),out=null;t.cols.forEach(function(c){if(!out&&+c.dow===d)out=c});return out}
+function tblHTML(now){
+  var t=tblS(),dt=now||new Date(),today=dt.getDay(),tc=tblTodayCol(t,dt),sumItems=[];
+  if(tc)t.rows.forEach(function(r){tblCell(t,r.id,tc.id).forEach(function(it){sumItems.push({r:r.name,it:it})})});
+  var nx=-1,i;
+  for(i=0;i<sumItems.length;i++){if(!sumItems[i].it.d){nx=i;break}}
+  var sum;
+  if(!tc)sum='<p class="note">'+L('tbl_noToday')+'</p>';
+  else if(!sumItems.length)sum='<p class="note">'+L('tbl_todayEmpty')+'</p>';
+  else sum='<ul class="tbl-sum">'+sumItems.map(function(x,j){
+    return '<li class="'+(x.it.d?'done':'')+(j===nx?' nxt':'')+'"><span class="ts-r">'+esc(x.r)+'</span><span class="ts-t">'+esc(x.it.t)+'</span>'+(j===nx?'<span class="chip">'+L('tbl_next')+'</span>':'')+'</li>';
+  }).join('')+'</ul>';
+  var head='<div class="tbl-head"><div><h2>'+L('tbl_title')+'</h2><p class="note">'+L('tbl_sub')+'</p></div><div class="acts">'+
+    (tc?'<button class="btn sec sm" type="button" data-act="tbl-gotoday">'+L('tbl_gotoday')+'</button>':'')+
+    '<button class="btn sec sm" type="button" data-act="tbl-edit" aria-pressed="'+!!ui.tblEdit+'">'+(ui.tblEdit?IC.check+'<span>'+L('tbl_done')+'</span>':L('tbl_edit'))+'</button>'+
+    '</div></div>';
+  if(!t.cols.length&&!t.rows.length)return head+'<section class="card"><p class="empty">'+L('tbl_empty')+'</p><div class="tbl-foot">'+
+    '<button class="btn sec sm" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addCol')+'</span></button>'+
+    '<button class="btn sec sm" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addRow')+'</span></button></div></section>'+
+    '<section class="card"><div class="sec-h"><h3>'+L('tbl_today')+'</h3><small>'+dname(today)+'</small></div>'+sum+'</section>';
+  var tb='<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
+  t.cols.forEach(function(c){
+    var isT=+c.dow===today,sub=(+c.dow>=0?dname(+c.dow):L('tbl_noDay')),dup=tblNorm(c.name)===tblNorm(sub);
+    tb+='<th class="tg-col-cell'+(isT?' today':'')+'" data-col="'+c.id+'"><div class="tg-col'+(isT?' today':'')+'">'+
+      (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delcol" data-id="'+c.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
+      '<button class="tg-name" type="button" data-act="tbl-col" data-id="'+c.id+'">'+esc(c.name)+'</button>'+
+      (dup?'':'<small>'+sub+'</small>')+'</div></th>';
+  });
+  if(ui.tblEdit)tb+='<th class="tg-addcell"><button class="tg-add" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addCol')+'</span></button></th>';
+  tb+='</tr></thead><tbody>';
+  t.rows.forEach(function(r){
+    tb+='<tr><th class="tg-row"><div class="tg-row">'+
+      (ui.tblEdit?'<button class="tg-x" type="button" data-act="tbl-delrow" data-id="'+r.id+'" aria-label="'+L('del')+'">'+IC.x+'</button>':'')+
+      '<button class="tg-name" type="button" data-act="tbl-row" data-id="'+r.id+'">'+esc(r.name)+'</button></div></th>';
+    t.cols.forEach(function(c){
+      var its=tblCell(t,r.id,c.id);
+      tb+='<td><button type="button" class="tg-cell'+(+c.dow===today?' today':'')+'" data-act="tbl-cell" data-r="'+r.id+'" data-c="'+c.id+'">'+
+        (its.length?its.slice(0,3).map(function(x){return '<span class="'+(x.d?'done':'')+'">'+esc(x.t)+'</span>'}).join('')+(its.length>3?'<span class="more">+'+(its.length-3)+'</span>':''):'<span class="more">'+L('tbl_tapAdd')+'</span>')+
+        '</button></td>';
+    });
+    if(ui.tblEdit)tb+='<td></td>';
+    tb+='</tr>';
+  });
+  tb+='</tbody></table></div>';
+  return head+
+    '<section class="card"><div class="sec-h"><h3>'+L('tbl_today')+'</h3><small>'+dname(today)+'</small></div>'+sum+'</section>'+
+    '<section class="card" style="padding:10px">'+tb+(ui.tblEdit?'<div class="tbl-foot" style="margin-top:10px"><button class="btn sec sm" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addRow')+'</span></button></div>':'')+'</section>';
+}
+function tblGoToday(){
+  var t=tblS(),c=tblTodayCol(t,new Date()),el=c?document.querySelector('.tbl [data-col="'+c.id+'"]'):null;
+  if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){el.scrollIntoView()}
+}
+function tblDel(kind,id){
+  var t=tblS();
+  if(!confirm(kind==='col'?L('tbl_delCol'):L('tbl_delRow')))return;
+  var k;
+  if(kind==='col'){t.cols=t.cols.filter(function(c){return c.id!==id});for(k in t.cells){if(k.split('|')[1]===id)delete t.cells[k]}}
+  else{t.rows=t.rows.filter(function(r){return r.id!==id});for(k in t.cells){if(k.split('|')[0]===id)delete t.cells[k]}}
+  if(TB&&((kind==='col'&&(TB.c===id||TB.col===id))||(kind==='row'&&(TB.r===id||TB.row===id)))){TB=null;closeModal()}
+  mark('core');render();
+}
+var TB=null;
+function drawCell(){
+  if(!TB)return;
+  var t=tblS(),row=tblFind(t.rows,TB.r),col=tblFind(t.cols,TB.c);
+  if(!row||!col){TB=null;closeModal();return}
+  var its=tblCell(t,TB.r,TB.c);
+  $('#sheet').innerHTML='<form id="cellf" novalidate><div style="display:flex;flex-direction:column;gap:14px">'+
+    '<div class="sh-h"><h2 id="m-title">'+esc(row.name)+' · '+esc(col.name)+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
+    (its.length?'<ul class="list">'+its.map(function(x){
+      return '<li class="it'+(x.d?' done':'')+'"><button class="chk" type="button" data-act="tbl-tog" data-i="'+x.id+'" aria-pressed="'+!!x.d+'" aria-label="'+(x.d?L('f_done'):L('f_todo'))+'">'+IC.check+'</button>'+
+        '<span class="it-t" style="flex:1;min-width:0;padding-top:2px">'+esc(x.t)+'</span>'+
+        '<button class="ibtn" type="button" style="width:34px;height:34px;flex:none" data-act="tbl-delitem" data-i="'+x.id+'" aria-label="'+L('del')+'">'+IC.x+'</button></li>';
+    }).join('')+'</ul>':'<p class="empty">'+L('tbl_cellEmpty')+'</p>')+
+    '<label class="fld">'+L('tbl_addItem')+'<input type="text" id="tb-in" maxlength="120" autocomplete="off" placeholder="'+L('tbl_itemPh')+'"></label>'+
+    '<div class="acts"><button class="btn" type="submit">'+L('add')+'</button><button class="btn sec" type="button" data-act="close">'+L('close')+'</button></div>'+
+    '</div></form>';
+  $('#modal').hidden=false;
+}
+function openCell(r,c){TB={r:r,c:c};drawCell()}
+function openCol(id){
+  var t=tblS(),c=id?tblFind(t.cols,id):null;TB={col:id||''};
+  var days='<option value="-1">'+L('tbl_noDay')+'</option>';
+  wdOrder().forEach(function(d){days+='<option value="'+d+'"'+(c&&+c.dow===d?' selected':'')+'>'+dname(d)+'</option>'});
+  $('#sheet').innerHTML='<form id="colf" novalidate><div style="display:flex;flex-direction:column;gap:14px">'+
+    '<div class="sh-h"><h2 id="m-title">'+(c?L('tbl_editCol'):L('tbl_newCol'))+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
+    '<label class="fld">'+L('tbl_name')+'<input type="text" id="tb-name" maxlength="40" value="'+esc(c?c.name:'')+'" autocomplete="off"></label>'+
+    '<label class="fld">'+L('tbl_day')+'<select id="tb-dow">'+days+'</select></label>'+
+    '<div class="acts"><button class="btn" type="submit">'+L('save')+'</button><button class="btn sec" type="button" data-act="close">'+L('cancel')+'</button>'+(c?'<span class="sp"></span><button class="btn dng" type="button" data-act="tbl-delcol" data-id="'+c.id+'">'+L('del')+'</button>':'')+'</div>'+
+    '</div></form>';
+  $('#modal').hidden=false;
+  setTimeout(function(){var i=$('#tb-name');if(i)i.focus()},30);
+}
+function openRow(id){
+  var t=tblS(),r=id?tblFind(t.rows,id):null;TB={row:id||''};
+  $('#sheet').innerHTML='<form id="rowf" novalidate><div style="display:flex;flex-direction:column;gap:14px">'+
+    '<div class="sh-h"><h2 id="m-title">'+(r?L('tbl_editRow'):L('tbl_newRow'))+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
+    '<label class="fld">'+L('tbl_name')+'<input type="text" id="tb-name" maxlength="40" value="'+esc(r?r.name:'')+'" autocomplete="off"></label>'+
+    '<div class="acts"><button class="btn" type="submit">'+L('save')+'</button><button class="btn sec" type="button" data-act="close">'+L('cancel')+'</button>'+(r?'<span class="sp"></span><button class="btn dng" type="button" data-act="tbl-delrow" data-id="'+r.id+'">'+L('del')+'</button>':'')+'</div>'+
+    '</div></form>';
+  $('#modal').hidden=false;
+  setTimeout(function(){var i=$('#tb-name');if(i)i.focus()},30);
 }
 
 /* ----- calendar ----- */
@@ -1494,6 +1671,7 @@ function render(){
   var pg=$('#page'),h;
   pg.style.transition='';pg.style.transform='';
   if(ui.page==='home')h=homePage(now);
+  else if(ui.page==='tbl')h=tblHTML(now);
   else if(ui.page==='cal')h=calPage(now);
   else if(ui.page==='goals')h=goalsPage(now);
   else if(ui.page==='stats')h=statsPage();
@@ -1503,7 +1681,7 @@ function render(){
   $('#bnav').innerHTML=navHTML();
   if(ui.animate){
     pg.classList.remove('enter','sl-next','sl-prev');void pg.offsetWidth;
-    if(ui.slide){pg.style.setProperty('--sx',(ui.slide>0?58:-58)+'px');pg.classList.add(ui.slide>0?'sl-next':'sl-prev');ui.slide=0}
+    if(ui.slide){var sx=Math.min(Math.max(window.innerWidth*.26,76),180);pg.style.setProperty('--sx',(ui.slide*dirSign()*sx)+'px');pg.classList.add(ui.slide>0?'sl-next':'sl-prev');ui.slide=0}
     else pg.classList.add('enter');
     ui.animate=false;window.scrollTo(0,0)
   }
@@ -1597,21 +1775,44 @@ function swipeBlockClick(){
 }
 function swipeBlocked(el){
   if(!el||!el.closest)return true;
-  return !!el.closest('input,textarea,select,option,label,[contenteditable="true"],.qa,.tl,#modal,#cfm,#earn');
+  return !!el.closest('input,textarea,select,option,label,[contenteditable="true"],.qa,.tl,.tbl-wrap,#modal,#cfm,#earn');
 }
 function swipePeriod(dir){
   if(ui.page==='home')shiftDate('day',dir);
   else if(ui.page==='cal')shiftDate(ui.cal,dir);
 }
+function canPage(dir){
+  var order=pageOrder(),i=order.indexOf(ui.page);
+  if(i<0)return false;
+  var n=i+dir;
+  return n>=0&&n<order.length;
+}
 function swipePage(dir){
-  var order=['home','cal','goals','stats','settings'],i=order.indexOf(ui.page);
+  var order=pageOrder(),i=order.indexOf(ui.page);
   if(i<0)i=0;
   var n=i+dir;
   if(n<0||n>=order.length)return false;
   ui.page=order[n];ui.animate=true;ui.slide=dir;render();return true;
 }
+/* +1 = "next" regardless of language; visual direction differs in RTL */
+function dirSign(){return lang()==='ar'?-1:1}
+var slT=null;
+function slideOut(dir,run){
+  var pg=$('#page');
+  if(pg){
+    var w=Math.min(window.innerWidth*.42,240);
+    pg.style.transition='transform .16s cubic-bezier(.3,0,.2,1),opacity .16s ease';
+    pg.style.transform='translateX('+(-dir*dirSign()*w).toFixed(1)+'px)';
+    pg.style.opacity='.3';
+  }
+  clearTimeout(slT);
+  slT=setTimeout(function(){
+    if(pg){pg.style.transition='';pg.style.transform='';pg.style.opacity=''}
+    run();
+  },165);
+}
 (function(){
-  var st=null,W=26,MAXP=150;
+  var st=null,W=26,MAXP=160;
   function periodEl(el){return el&&el.closest?el.closest('[data-swipe="period"]'):null}
   function dragTo(el,dx){
     if(!el)return;
@@ -1632,7 +1833,7 @@ function swipePage(dir){
     if(ev.clientX<=W||ev.clientX>=window.innerWidth-W){st=null;return}
     st={x:ev.clientX,y:ev.clientY,t:Date.now(),id:ev.pointerId,axis:0,periodEl:periodEl(el),rag:null};
     var pg=$('#page');
-    if(pg){pg.classList.remove('enter','sl-next','sl-prev');if(pg.getAnimations)pg.getAnimations().forEach(function(a){try{a.cancel()}catch(e){}})}
+    if(pg){pg.classList.remove('enter','sl-next','sl-prev');if(pg.getAnimations)pg.getAnimations().forEach(function(a){try{a.cancel()}catch(e){}});pg.style.opacity=''}
   }
   function move(ev){
     if(!st||ev.pointerId!==st.id)return;
@@ -1640,8 +1841,8 @@ function swipePage(dir){
     if(!st.axis&&(Math.abs(dx)>8||Math.abs(dy)>8))st.axis=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y';
     if(st.axis!=='x')return;
     if(dx>MAXP)dx=MAXP;else if(dx<-MAXP)dx=-MAXP;
-    st.rag=st.periodEl||$('#page');
-    dragTo(st.rag,dx*.45);
+    st.rag=$('#page');
+    dragTo(st.rag,dx*.6);
   }
   function up(ev){
     if(!st||ev.pointerId!==st.id){st=null;return}
@@ -1649,11 +1850,11 @@ function swipePage(dir){
     if(s.axis!=='x'){settle(s.rag);return}
     var dx=ev.clientX-s.x,dy=ev.clientY-s.y,ms=Date.now()-s.t;
     if(Math.abs(dx)<52||Math.abs(dy)>Math.abs(dx)*0.85||ms>900){settle(s.rag);return}
-    var dir=dx<0?1:-1,ok=false;
+    var dir=(dx<0?1:-1)*dirSign();
     swipeBlockClick();
-    if(s.periodEl){if(s.rag){s.rag.style.transition='';s.rag.style.transform=''}swipePeriod(dir);ok=true}
-    else ok=swipePage(dir);
-    if(!ok)settle(s.rag);
+    if(s.periodEl){if(s.rag){s.rag.style.transition='';s.rag.style.transform=''}slideOut(dir,function(){swipePeriod(dir)})}
+    else if(canPage(dir)){if(s.rag){s.rag.style.transition='';s.rag.style.transform=''}slideOut(dir,function(){swipePage(dir)})}
+    else settle(s.rag);
   }
   document.addEventListener('pointerdown',down,{passive:true});
   document.addEventListener('pointermove',move,{passive:true});
@@ -2136,7 +2337,7 @@ document.addEventListener('click',function(ev){
   else if(a==='bst-on')setBoost(el.dataset.b,el.dataset.k,true);
   else if(a==='bst-off')setBoost(el.dataset.b,el.dataset.k,false);
   else if(a==='edit')openTask({ref:el.dataset.ref});
-  else if(a==='page'){ui.page=el.dataset.p;ui.animate=true;render()}
+  else if(a==='page'){var ord=pageOrder(),from=ord.indexOf(ui.page),to=ord.indexOf(el.dataset.p);ui.page=el.dataset.p;ui.animate=true;if(from>=0&&to>=0&&from!==to)ui.slide=to>from?1:-1;render()}
   else if(a==='dprev')shiftDate('day',-1);
   else if(a==='dnext')shiftDate('day',1);
   else if(a==='cprev')shiftDate(ui.cal,-1);
@@ -2153,6 +2354,17 @@ document.addEventListener('click',function(ev){
     var mins=Math.round(((ev.clientY-r.top)/H*60+hs*60)/15)*15;mins=Math.max(0,Math.min(1425,mins));
     openTask({scope:'day',date:pk(el.dataset.date),tm:fromMin(mins)});
   }
+  else if(a==='tbl-edit'){ui.tblEdit=!ui.tblEdit;render()}
+  else if(a==='tbl-addcol')openCol('');
+  else if(a==='tbl-addrow')openRow('');
+  else if(a==='tbl-col')openCol(el.dataset.id);
+  else if(a==='tbl-row')openRow(el.dataset.id);
+  else if(a==='tbl-cell')openCell(el.dataset.r,el.dataset.c);
+  else if(a==='tbl-gotoday')tblGoToday();
+  else if(a==='tbl-delcol')tblDel('col',el.dataset.id);
+  else if(a==='tbl-delrow')tblDel('row',el.dataset.id);
+  else if(a==='tbl-tog'&&TB){tblCell(tblS(),TB.r,TB.c).forEach(function(x){if(x.id===el.dataset.i)x.d=x.d?0:1});mark('core');render();drawCell()}
+  else if(a==='tbl-delitem'&&TB){var tk=TB.r+'|'+TB.c,tt=tblS();tt.cells[tk]=(tt.cells[tk]||[]).filter(function(x){return x.id!==el.dataset.i});mark('core');render();drawCell()}
   else if(a==='theme'){S.core.settings.theme=effTheme()==='dark'?'light':'dark';applyTheme();mark('core');render()}
   else if(a==='lang'){S.core.settings.lang=lang()==='ar'?'en':'ar';applyLang();mark('core');render()}
   else if(a==='search')openSearch();
@@ -2191,6 +2403,30 @@ document.addEventListener('submit',function(ev){
   var f=ev.target;
   if(f.classList.contains('qa')){ev.preventDefault();quickAdd(f)}
   else if(f.id==='tf'){ev.preventDefault();saveModal()}
+  else if(f.id==='cellf'){
+    ev.preventDefault();if(!TB)return;
+    var ci=$('#tb-in'),cv=ci?ci.value.trim():'';if(!cv)return;
+    var ct=tblS(),ck=TB.r+'|'+TB.c,carr=ct.cells[ck]||(ct.cells[ck]=[]);
+    carr.push({id:uid(),t:cv,d:0});
+    mark('core');render();drawCell();
+    var cn2=$('#tb-in');if(cn2)cn2.focus();
+  }
+  else if(f.id==='colf'){
+    ev.preventDefault();
+    var cni=$('#tb-name'),cd=$('#tb-dow'),cnm=cni?cni.value.trim():'';
+    if(!cnm){if(cni)cni.focus();return}
+    var ctab=tblS(),ccol=TB&&TB.col?tblFind(ctab.cols,TB.col):null,cdw=cd?+cd.value:-1;
+    if(ccol){ccol.name=cnm;ccol.dow=cdw}else ctab.cols.push({id:uid(),name:cnm,dow:cdw});
+    TB=null;mark('core');closeModal();render();
+  }
+  else if(f.id==='rowf'){
+    ev.preventDefault();
+    var rni=$('#tb-name'),rnm=rni?rni.value.trim():'';
+    if(!rnm){if(rni)rni.focus();return}
+    var rtab=tblS(),rrow=TB&&TB.row?tblFind(rtab.rows,TB.row):null;
+    if(rrow)rrow.name=rnm;else rtab.rows.push({id:uid(),name:rnm});
+    TB=null;mark('core');closeModal();render();
+  }
 });
 document.addEventListener('input',function(ev){
   var t=ev.target;
