@@ -237,10 +237,13 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .tbl-head .acts{flex:none}
 .tbl-sum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tbl-sum li{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:12px;background:var(--surface2);border:1px solid transparent;font-size:14px}
-.tbl-sum li.nxt{border-color:var(--accent);background:var(--accent-soft)}
 .tbl-sum .ts-r{font-size:12px;color:var(--ink2);min-width:76px;flex:none}
 .tbl-sum .ts-t{flex:1;min-width:0;overflow-wrap:anywhere}
-.tbl-sum li.done .ts-t{text-decoration:line-through;color:var(--ink2)}
+.tbl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 8px;font-size:12.5px;color:var(--ink2)}
+.tbl-fs{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:2px}
+.tbl-fs button{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--accent)}
+.tbl-fs button:hover{background:var(--accent-soft)}
+.tbl-fs b{min-width:22px;text-align:center;font-size:13px;color:var(--ink)}
 .tbl-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:14px}
 .tbl th,.tbl td{padding:0;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);vertical-align:top;background:var(--surface)}
@@ -259,10 +262,8 @@ ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .tg-row{position:relative}
 .tg-row .tg-name{font-weight:600;font-size:13.5px;text-align:start;max-width:100%;overflow-wrap:anywhere}
 .tg-cell{display:block;width:100%;min-width:132px;min-height:56px;padding:7px 9px;text-align:start;font-size:12.5px;line-height:1.4;color:var(--ink)}
-.tg-cell span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tg-cell span.done{text-decoration:line-through;color:var(--ink2)}
+.tg-cell span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--tbl-fs,18px);font-weight:bold}
 .tg-cell .more{font-size:11.5px;color:var(--ink2)}
-.tg-cell span{font-size:18px;font-weight:bold}
 .tg-cell.today{background:var(--accent-soft)}
 .tg-cell:hover,.tg-cell:focus-visible{background:var(--surface2)}
 .tg-cell.today:hover{background:var(--accent-soft)}
@@ -580,7 +581,7 @@ n_home:'اليوم',n_cal:'التقويم',n_goals:'الأهداف',n_stats:'إ�
 n_tbl:'الجدول',
 tbl_title:'جدول الأسبوع',tbl_sub:'رتّب أيامك والوقت اللي يناسبك، وضيف اللي تحبه. النهارده بيتعلّم لوحده.',
 tbl_today:'النهارده في الجدول',tbl_todayEmpty:'مفيش حاجة متسجلة النهارده في الجدول.',tbl_noToday:'مفيش عمود متعلّم عليه إنه النهارده. علّم يوم على عمود من أعمدة الجدول.',
-tbl_next:'اللي جاي',tbl_edit:'تعديل الجدول',tbl_done:'تم',tbl_addDay:'يوم جديد',tbl_addSlot:'وقت جديد',tbl_axisRows:'الأيام على الجنب',tbl_axisCols:'الأيام فوق',
+tbl_edit:'تعديل الجدول',tbl_done:'تم',tbl_font:'حجم الخط',tbl_fsDown:'تصغير الخط',tbl_fsUp:'تكبير الخط',tbl_addDay:'يوم جديد',tbl_addSlot:'وقت جديد',tbl_axisRows:'الأيام على الجنب',tbl_axisCols:'الأيام فوق',
 tbl_name:'الاسم',tbl_day:'اليوم',tbl_noDay:'من غير يوم',
 tbl_newDay:'يوم جديد',tbl_newSlot:'وقت جديد',tbl_editDay:'تعديل اليوم',tbl_editSlot:'تعديل الوقت',
 tbl_delDay:'أحذف اليوم ده وكل اللي فيه؟',tbl_delSlot:'أحذف الوقت ده وكل اللي فيه؟',tbl_gotoday:'روح للنهارده',
@@ -656,7 +657,7 @@ n_home:'Today',n_cal:'Calendar',n_goals:'Goals',n_stats:'Stats',n_set:'Settings'
 n_tbl:'Table',
 tbl_title:'Weekly table',tbl_sub:'Arrange your days and time slots the way you like, then fill them in. Today is highlighted automatically.',
 tbl_today:'Today in the table',tbl_todayEmpty:'Nothing is scheduled for today in the table.',tbl_noToday:'No column is marked as today. Pick a day for one of the columns.',
-tbl_next:'Next',tbl_edit:'Edit table',tbl_done:'Done',tbl_addDay:'New day',tbl_addSlot:'New time',tbl_axisRows:'Days on the side',tbl_axisCols:'Days on top',
+tbl_edit:'Edit table',tbl_done:'Done',tbl_font:'Text size',tbl_fsDown:'Smaller text',tbl_fsUp:'Larger text',tbl_addDay:'New day',tbl_addSlot:'New time',tbl_axisRows:'Days on the side',tbl_axisCols:'Days on top',
 tbl_name:'Name',tbl_day:'Day',tbl_noDay:'No day',
 tbl_newDay:'New day',tbl_newSlot:'New time',tbl_editDay:'Edit day',tbl_editSlot:'Edit time',
 tbl_delDay:'Delete this day and everything in it?',tbl_delSlot:'Delete this time slot and everything in it?',tbl_gotoday:'Go to today',
@@ -1042,8 +1043,14 @@ function tblCell(t,r,c){return t.cells[r+'|'+c]||[]}
 function tblTodayCol(t,now){var d=(now||new Date()).getDay(),out=null;t.cols.forEach(function(c){if(!out&&+c.dow===d)out=c});return out}
 /* layout: days on the side (default) or days on top */
 function tblAxis(t){return t&&t.axis==='dowCols'?'dowCols':'dowRows'}
+function tblFS(t){var n=+((t||tblS()).font);return n>=12&&n<=30?n:18}
+function tblFont(step){
+  var t=tblS(),n=Math.max(12,Math.min(30,tblFS(t)+step));t.font=n;mark('core');
+  var w=document.querySelector('.tbl-wrap');if(w)w.style.setProperty('--tbl-fs',n+'px');
+  var b=document.querySelector('.tbl-fs b');if(b)b.textContent=n;
+}
 function tblItems(its){
-  return its.length?its.slice(0,3).map(function(x){return '<span class="'+(x.d?'done':'')+'">'+esc(x.t)+'</span>'}).join('')+(its.length>3?'<span class="more">+'+(its.length-3)+'</span>':''):'<span class="more">'+L('tbl_tapAdd')+'</span>';
+  return its.length?its.slice(0,3).map(function(x){return '<span>'+esc(x.t)+'</span>'}).join('')+(its.length>3?'<span class="more">+'+(its.length-3)+'</span>':''):'<span class="more">'+L('tbl_tapAdd')+'</span>';
 }
 function tblCellBtn(t,r,c,today){
   return '<button type="button" class="tg-cell'+(+c.dow===today?' today':'')+'" data-act="tbl-cell" data-r="'+r.id+'" data-c="'+c.id+'">'+tblItems(tblCell(t,r.id,c.id))+'</button>';
@@ -1075,7 +1082,7 @@ function tblDayHead(c,today){
 function tblTable(t,today){
   var axis=tblAxis(t),tb;
   if(axis==='dowRows'){
-    tb='<div class="tbl-wrap tbl-side"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
+    tb='<div class="tbl-wrap tbl-side" style="--tbl-fs:'+tblFS(t)+'px"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
     t.rows.forEach(function(r){tb+=tblSlotHead(r)});
     if(ui.tblEdit)tb+='<th class="tg-addcell"><button class="tg-add" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addSlot')+'</span></button></th>';
     tb+='</tr></thead><tbody>';
@@ -1088,7 +1095,7 @@ function tblTable(t,today){
     tb+='</tbody></table></div>';
     return tb;
   }
-  tb='<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
+  tb='<div class="tbl-wrap" style="--tbl-fs:'+tblFS(t)+'px"><table class="tbl"><thead><tr><th class="tg-corner"></th>';
   t.cols.forEach(function(c){tb+=tblColHead(c,today)});
   if(ui.tblEdit)tb+='<th class="tg-addcell"><button class="tg-add" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addDay')+'</span></button></th>';
   tb+='</tr></thead><tbody>';
@@ -1101,16 +1108,21 @@ function tblTable(t,today){
   tb+='</tbody></table></div>';
   return tb;
 }
+function tblBar(t){
+  var fs=tblFS(t);
+  return '<div class="tbl-bar"><span>'+L('tbl_font')+'</span><span class="tbl-fs" role="group" aria-label="'+L('tbl_font')+'">'+
+    '<button type="button" data-act="tbl-fs-" aria-label="'+L('tbl_fsDown')+'">−</button>'+
+    '<b aria-live="polite">'+fs+'</b>'+
+    '<button type="button" data-act="tbl-fs+" aria-label="'+L('tbl_fsUp')+'">+</button></span></div>';
+}
 function tblHTML(now){
   var t=tblS(),dt=now||new Date(),today=dt.getDay(),tc=tblTodayCol(t,dt),axis=tblAxis(t),sumItems=[];
   if(tc)t.rows.forEach(function(r){tblCell(t,r.id,tc.id).forEach(function(it){sumItems.push({r:r.name,it:it})})});
-  var nx=-1,i;
-  for(i=0;i<sumItems.length;i++){if(!sumItems[i].it.d){nx=i;break}}
   var sum;
   if(!tc)sum='<p class="note">'+L('tbl_noToday')+'</p>';
   else if(!sumItems.length)sum='<p class="note">'+L('tbl_todayEmpty')+'</p>';
-  else sum='<ul class="tbl-sum">'+sumItems.map(function(x,j){
-    return '<li class="'+(x.it.d?'done':'')+(j===nx?' nxt':'')+'"><span class="ts-r">'+esc(x.r)+'</span><span class="ts-t">'+esc(x.it.t)+'</span>'+(j===nx?'<span class="chip">'+L('tbl_next')+'</span>':'')+'</li>';
+  else sum='<ul class="tbl-sum">'+sumItems.map(function(x){
+    return '<li><span class="ts-r">'+esc(x.r)+'</span><span class="ts-t">'+esc(x.it.t)+'</span></li>';
   }).join('')+'</ul>';
   var head='<div class="tbl-head"><div><h2>'+L('tbl_title')+'</h2><p class="note">'+L('tbl_sub')+'</p></div><div class="acts">'+
     (tc?'<button class="btn sec sm" type="button" data-act="tbl-gotoday">'+L('tbl_gotoday')+'</button>':'')+
@@ -1123,7 +1135,7 @@ function tblHTML(now){
     '<section class="card"><div class="sec-h"><h3>'+L('tbl_today')+'</h3><small>'+dname(today)+'</small></div>'+sum+'</section>';
   return head+
     '<section class="card"><div class="sec-h"><h3>'+L('tbl_today')+'</h3><small>'+dname(today)+'</small></div>'+sum+'</section>'+
-    '<section class="card" style="padding:10px">'+tblTable(t,today)+
+    '<section class="card" style="padding:10px">'+tblBar(t)+tblTable(t,today)+
     (ui.tblEdit?'<div class="tbl-foot" style="margin-top:10px">'+(axis==='dowRows'?
       '<button class="btn sec sm" type="button" data-act="tbl-addcol">'+IC.plus+'<span>'+L('tbl_addDay')+'</span></button>':
       '<button class="btn sec sm" type="button" data-act="tbl-addrow">'+IC.plus+'<span>'+L('tbl_addSlot')+'</span></button>')+'</div>':'')+
@@ -1153,8 +1165,7 @@ function drawCell(){
   $('#sheet').innerHTML='<form id="cellf" novalidate><div style="display:flex;flex-direction:column;gap:14px">'+
     '<div class="sh-h"><h2 id="m-title">'+esc(tt)+'</h2><button type="button" class="ibtn" data-act="close" aria-label="'+L('close')+'">'+IC.x+'</button></div>'+
     (its.length?'<ul class="list">'+its.map(function(x){
-      return '<li class="it'+(x.d?' done':'')+'"><button class="chk" type="button" data-act="tbl-tog" data-i="'+x.id+'" aria-pressed="'+!!x.d+'" aria-label="'+(x.d?L('f_done'):L('f_todo'))+'">'+IC.check+'</button>'+
-        '<span class="it-t" style="flex:1;min-width:0;padding-top:2px">'+esc(x.t)+'</span>'+
+      return '<li class="it"><span class="it-t" style="flex:1;min-width:0;padding-top:2px">'+esc(x.t)+'</span>'+
         '<button class="ibtn" type="button" style="width:34px;height:34px;flex:none" data-act="tbl-delitem" data-i="'+x.id+'" aria-label="'+L('del')+'">'+IC.x+'</button></li>';
     }).join('')+'</ul>':'<p class="empty">'+L('tbl_cellEmpty')+'</p>')+
     '<label class="fld">'+L('tbl_addItem')+'<input type="text" id="tb-in" maxlength="120" autocomplete="off" placeholder="'+L('tbl_itemPh')+'"></label>'+
@@ -2409,6 +2420,8 @@ document.addEventListener('click',function(ev){
     var mins=Math.round(((ev.clientY-r.top)/H*60+hs*60)/15)*15;mins=Math.max(0,Math.min(1425,mins));
     openTask({scope:'day',date:pk(el.dataset.date),tm:fromMin(mins)});
   }
+  else if(a==='tbl-fs-')tblFont(-2);
+  else if(a==='tbl-fs+')tblFont(2);
   else if(a==='tbl-axis'){var ta=tblS();ta.axis=tblAxis(ta)==='dowRows'?'dowCols':'dowRows';mark('core');render()}
   else if(a==='tbl-edit'){ui.tblEdit=!ui.tblEdit;render()}
   else if(a==='tbl-addcol')openCol('');
@@ -2419,8 +2432,7 @@ document.addEventListener('click',function(ev){
   else if(a==='tbl-gotoday')tblGoToday();
   else if(a==='tbl-delcol')tblDel('col',el.dataset.id);
   else if(a==='tbl-delrow')tblDel('row',el.dataset.id);
-  else if(a==='tbl-tog'&&TB){tblCell(tblS(),TB.r,TB.c).forEach(function(x){if(x.id===el.dataset.i)x.d=x.d?0:1});mark('core');render();drawCell()}
-  else if(a==='tbl-delitem'&&TB){var tk=TB.r+'|'+TB.c,tt=tblS();tt.cells[tk]=(tt.cells[tk]||[]).filter(function(x){return x.id!==el.dataset.i});mark('core');render();drawCell()}
+  else if(a==='tbl-delitem'&&TB){var tk=TB.r+'|'+TB.c,tt2=tblS();tt2.cells[tk]=(tt2.cells[tk]||[]).filter(function(x){return x.id!==el.dataset.i});mark('core');render();drawCell()}
   else if(a==='theme'){S.core.settings.theme=effTheme()==='dark'?'light':'dark';applyTheme();mark('core');render()}
   else if(a==='lang'){S.core.settings.lang=lang()==='ar'?'en':'ar';applyLang();mark('core');render()}
   else if(a==='search')openSearch();
@@ -2463,7 +2475,7 @@ document.addEventListener('submit',function(ev){
     ev.preventDefault();if(!TB)return;
     var ci=$('#tb-in'),cv=ci?ci.value.trim():'';if(!cv)return;
     var ct=tblS(),ck=TB.r+'|'+TB.c,carr=ct.cells[ck]||(ct.cells[ck]=[]);
-    carr.push({id:uid(),t:cv,d:0});
+    carr.push({id:uid(),t:cv});
     mark('core');render();drawCell();
     var cn2=$('#tb-in');if(cn2)cn2.focus();
   }
