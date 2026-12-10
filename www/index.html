@@ -574,7 +574,7 @@ ar:{
 appName:'مخطط أيامي',
 ob_title:'أهلًا بك',ob_sub:'خلّينا نتعرف عليك قبل ما نبدأ.',ob_lang:'لغة التطبيق',
 ob_nameAr:'اسمك بالعربي',ob_nameEn:'اسمك بالإنجليزي',ob_phAr:'مثال: معاذ',ob_phEn:'مثال: Moaz',
-ob_hint:'هيظهر اسمك باللغة اللي تختارها، وتقدر تغيّره بعدين من الإعدادات.',ob_start:'يلا نبدأ',
+ob_hint:'هيظهر اسمك باللغة اللي تختارها، وتقدر تغيّره بعدين من الإعدادات.',ob_start:'يلا نبدأ',ob_haveFile:'معاك ملف حساب؟ استورد الملف',
 ob_err:'اكتب اسمك بالعربي وبالإنجليزي، الاتنين مطلوبين.',s_danger:'حذف الحساب',s_delNote:'بيمسح اسمك وكل مهامك وإعداداتك من هذا الجهاز ومن حسابك نهائيًا، وبترجع لشاشة البداية.',s_delBtn:'حذف حسابي وبياناتي',s_delConfirm:'هل أنت متأكد؟ مش هتقدر ترجّع بياناتك بعد الحذف.',s_delYes:'نعم، احذف كل شيء',s_deleting:'جاري الحذف…',s_delFail:'تعذر حذف بياناتك من الحساب. تأكد من الاتصال وحاول تاني.',ob_onlyAr:'اكتب هنا بحروف عربية فقط.',ob_onlyEn:'اكتب هنا بحروف إنجليزية فقط.',
 g_morning:'صباح الخير',g_noon:'نهارك سعيد',g_eve:'مساء الخير',g_night:'أهلًا بيك',
 n_home:'اليوم',n_cal:'التقويم',n_goals:'الأهداف',n_stats:'إحصائيات',n_set:'الإعدادات',
@@ -633,12 +633,13 @@ s_ws:'أول يوم في الأسبوع',s_hours:'ساعات الجدول',s_hs:
 s_alert:'نبّهني قبل المهمة بـ',a0:'في وقت المهمة بالضبط',a5:'5 دقائق',a10:'10 دقائق',a15:'15 دقيقة',a30:'30 دقيقة',a60:'ساعة',
 s_alNoteNative:'التنبيهات تعمل حتى لو التطبيق مقفول.',s_alNoteWeb:'التنبيهات تعمل في تطبيق أندرويد فقط. هنا بتتحفظ المدة لتُستخدم في التطبيق.',
 s_backup:'نسخة الحساب',s_export:'تصدير',s_import:'استيراد',
-s_bkNote:'التصدير بيحفظ الحساب كله في ملف JSON واحد: الاسم والإعدادات والجدول والمهام والنقاط وكل حاجة. الاستيراد بيرجّع الحساب زي ما كان بالظبط.',
+s_bkNote:'التصدير بيحفظ الحساب كله في ملف JSON واحد من غير ما ينقص حاجة: الاسم والإعدادات والجدول والمهام والنقاط والمتجر وكل حاجة. الاستيراد بيرجّع كل حاجة زي ما هي في الملف، وأي حاجة مش في الملف بتتشال.',
+home_fileAsk:'معاك ملف حساب؟',home_fileNote:'لو كنت مستخدم مخطط أيامي قبل كده، استورد ملف حسابك وهيرجع كل حاجة زي ما كانت بالظبط.',home_fileBtn:'استيراد حساب',home_fileNo:'لأ، شكرًا',
 swipeTip:'تقدر تسحب شمال أو يمين للتنقل بين الصفحات، وعلى كارت اليوم أو التقويم لتغيير التاريخ.',
 s_whereCloud:'بياناتك محفوظة في حسابك وتظهر على أي جهاز تفتح منه هذه الصفحة وأنت مسجّل الدخول.',
 s_whereLocal:'بياناتك محفوظة على هذا الجهاز وهذا المتصفح فقط. سجّل الدخول لحفظها في حسابك.',
 s_exNo:'التصدير غير متاح هنا.',s_exOk:'تم حفظ نسخة الحساب.',s_exCancel:'تم الإلغاء.',s_exFail:'تعذر حفظ الملف.',
-s_imOk:'تم استيراد الحساب بالكامل زي ما كان.',s_imBad:'الملف غير صالح. اختر ملف نسخة حساب صادر من مخطط أيامي.',s_imConfirm:'الاستيراد هيستبدل كل بيانات الحساب اللي على الجهاز بحساب الملف. تكمل؟',s_imCancel:'تم إلغاء الاستيراد.',s_imCloudFail:'الحساب اتحفظ على الجهاز، بس حصلت مشكلة في رفعه للسحابة. جرّب تفتح الصفحة تاني أو استورد الملف مرة كمان.',
+s_imOk:'تم استيراد الحساب بالكامل زي ما كان.',s_imBad:'الملف غير صالح. اختر ملف نسخة حساب صادر من مخطط أيامي.',s_imConfirm:'الاستيراد هيستبدل كل بيانات الحساب اللي على الجهاز بحساب الملف: أي حاجة في الملف هتتحط زي ما هي، وأي حاجة مش في الملف هتتشال. تكمل؟',s_imCancel:'تم إلغاء الاستيراد.',s_imCloudFail:'الحساب اتحفظ على الجهاز، بس حصلت مشكلة في رفعه للسحابة. جرّب تفتح الصفحة تاني أو استورد الملف مرة كمان.',
 s_notifOff:'التنبيهات غير مفعّلة على التلفون.',s_notifOn:'التنبيهات مفعّلة.',s_notifEnable:'تفعيل التنبيهات',
 s_exactNote:'عشان التنبيه يوصل في وقته بالضبط، اسمح للتطبيق بالمنبّهات والتذكيرات.',s_exactBtn:'فتح إعدادات المنبّهات',
 sv_cloud:'محفوظ تلقائيًا',sv_saving:'جاري الحفظ…',sv_local:'محفوظ على هذا الجهاز',sv_error:'تعذر الحفظ، سنعيد المحاولة',
@@ -650,7 +651,7 @@ en:{
 appName:'My Days',
 ob_title:'Welcome',ob_sub:"Let's get to know you before we start.",ob_lang:'App language',
 ob_nameAr:'Your name in Arabic',ob_nameEn:'Your name in English',ob_phAr:'e.g. معاذ',ob_phEn:'e.g. Moaz',
-ob_hint:'Your name shows in the language you pick. You can change it later in Settings.',ob_start:"Let's go",
+ob_hint:'Your name shows in the language you pick. You can change it later in Settings.',ob_start:"Let's go",ob_haveFile:'Have an account file? Import it',
 ob_err:'Enter your name in both Arabic and English. Both are required.',s_danger:'Delete account',s_delNote:'Permanently erases your name, all tasks and settings from this device and from your account, and returns to the start screen.',s_delBtn:'Delete my account and data',s_delConfirm:"Are you sure? You can't get your data back after deleting.",s_delYes:'Yes, delete everything',s_deleting:'Deleting…',s_delFail:"Couldn't delete your data from the account. Check your connection and try again.",ob_onlyAr:'Use Arabic letters only here.',ob_onlyEn:'Use English letters only here.',
 g_morning:'Good morning',g_noon:'Good afternoon',g_eve:'Good evening',g_night:'Hello',
 n_home:'Today',n_cal:'Calendar',n_goals:'Goals',n_stats:'Stats',n_set:'Settings',
@@ -709,12 +710,13 @@ s_ws:'First day of the week',s_hours:'Schedule hours',s_hs:'Starts at',s_he:'End
 s_alert:'Remind me before a task by',a0:'Exactly at the task time',a5:'5 minutes',a10:'10 minutes',a15:'15 minutes',a30:'30 minutes',a60:'1 hour',
 s_alNoteNative:'Reminders work even when the app is closed.',s_alNoteWeb:'Reminders work in the Android app only. The setting is saved here for the app to use.',
 s_backup:'Account backup',s_export:'Export',s_import:'Import',
-s_bkNote:'Export saves the whole account in one JSON file: name, settings, table, tasks, points and everything. Import restores the account exactly as it was.',
+s_bkNote:'Export saves the whole account in one JSON file with nothing left out: name, settings, table, tasks, points, shop and everything. Import restores everything exactly as it is in the file, and anything not in the file is removed.',
+home_fileAsk:'Have an account file?',home_fileNote:'If you used My Days before, import your account file and everything comes back exactly as it was.',home_fileBtn:'Import account',home_fileNo:'No, thanks',
 swipeTip:'Swipe left or right to move between pages, and on the day card or calendar to change the date.',
 s_whereCloud:'Your data is saved to your account and shows on any device where you open this page signed in.',
 s_whereLocal:'Your data is saved on this device and browser only. Sign in to save it to your account.',
 s_exNo:'Export is not available here.',s_exOk:'Account backup saved.',s_exCancel:'Cancelled.',s_exFail:"Couldn't save the file.",
-s_imOk:'The whole account was imported exactly as it was.',s_imBad:"That file isn't valid. Pick an account backup file made by My Days.",s_imConfirm:'Import will replace all account data on this device with the data in the file. Continue?',s_imCancel:'Import cancelled.',s_imCloudFail:"The account was saved on this device, but syncing it to your account failed. Reload the page or import the file again.",
+s_imOk:'The whole account was imported exactly as it was.',s_imBad:"That file isn't valid. Pick an account backup file made by My Days.",s_imConfirm:'Import will replace all account data on this device with the file: everything in the file is restored exactly, and anything not in it is removed. Continue?',s_imCancel:'Import cancelled.',s_imCloudFail:"The account was saved on this device, but syncing it to your account failed. Reload the page or import the file again.",
 s_notifOff:'Notifications are off on this phone.',s_notifOn:'Notifications are on.',s_notifEnable:'Turn on notifications',
 s_exactNote:'For reminders to arrive on time, allow the app to use alarms and reminders.',s_exactBtn:'Open alarm settings',
 sv_cloud:'Saved automatically',sv_saving:'Saving…',sv_local:'Saved on this device',sv_error:"Couldn't save, retrying",
@@ -821,7 +823,7 @@ var isSkip=function(rid,k){var o=S.years[k.slice(0,4)];return !!(o&&o.rskip[rKey
 var isRange=function(t){return t.s==='day'&&t.e&&t.e>t.k};
 
 /* ---------- cloud sync ---------- */
-var DB=null,base='',dirty=new Set(),flushing=false,ftimer=null,saveState='local';
+var DB=null,base='',dirty=new Set(),flushing=false,ftimer=null,saveState='local',importing=false;
 function setSave(st){
   saveState=st;
   var d=$('#sdot');if(d){d.dataset.state=st;d.title=L({cloud:'sv_cloud',saving:'sv_saving',local:'sv_local',error:'sv_error'}[st])}
@@ -847,6 +849,7 @@ async function flush(){
   }finally{flushing=false}
 }
 function hasLocalData(){if(S.core.profile||Object.keys(S.core.repeats).length)return true;for(var y in S.years){if(Object.keys(S.years[y].tasks).length)return true}return false}
+function hasAnyTasks(){for(var y in S.years){var o=S.years[y];if(o&&o.tasks&&Object.keys(o.tasks).length)return true}return false}
 async function pull(){
   var snap=await DB.collection(base).get();
   if(snap.empty){
@@ -868,7 +871,7 @@ async function initCloud(){
   }catch(e){DB=null;setSave('local')}
 }
 document.addEventListener('visibilitychange',function(){
-  if(document.visibilityState==='visible'&&DB&&!dirty.size&&!flushing&&$('#modal').hidden&&started){pull().catch(function(){})}
+  if(document.visibilityState==='visible'&&DB&&!dirty.size&&!flushing&&!importing&&$('#modal').hidden&&started){pull().catch(function(){})}
 });
 
 /* ---------- theme + language ---------- */
@@ -989,6 +992,8 @@ function homePage(now){
   var done=its.filter(function(i){return i.done}).length,pct=pctOf(done,its.length);
   var shown=its.filter(function(i){return ui.filter==='todo'?!i.done:ui.filter==='done'?i.done:true});
   var hj=hijri(dt);
+  var fresh=!S.core.hideRestore&&!hasAnyTasks()&&!Object.keys(S.core.repeats||{}).length;
+  var restore=fresh?'<section class="card" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>'+L('home_fileAsk')+'</b><p class="note">'+L('home_fileNote')+'</p></div><div class="acts"><label class="btn sec" style="cursor:pointer;display:inline-flex;align-items:center">'+L('home_fileBtn')+'<input type="file" id="home-im" accept=".json,application/json" hidden></label><button class="btn sec" type="button" data-act="home-restore-no">'+L('home_fileNo')+'</button></div></section>':'';
   var cd;
   cd=lock?'<div class="cd"><div class="cd-row"><span class="cd-l">'+L('dayEnded')+'</span></div></div>':cdHTML(L('leftUntil',L('wDay')),dt,addDays(dt,1));
   var hero='<section class="hero" data-swipe="period">'+
@@ -1002,7 +1007,7 @@ function homePage(now){
     (lock?lockBar(L('lockedDay'))+'<div style="height:10px"></div>':'')+(its.length?chips+'<div style="height:10px"></div>':'')+
     listHTML(shown,lock?L('noTasksLocked'):its.length?L('emptyDay'):L('noTasks'))+(lock?'':qaHTML('day',k,L('addPhDay')))+'</section>';
   var tl='<section class="card a-tl"><div class="sec-h"><h3>'+L('tlTitle')+'</h3><small>'+L('tlCount',its.filter(function(i){return i.tm}).length)+'</small></div>'+timelineHTML(dt,its,lock)+'</section>';
-  return bandHTML(now)+hero+'<div class="dgrid">'+tasks+tl+'</div>';
+  return bandHTML(now)+restore+hero+'<div class="dgrid">'+tasks+tl+'</div>';
 }
 function timelineHTML(dt,items,lock){
   var timed=items.filter(function(i){return i.tm}),hs=S.core.settings.hs,he=S.core.settings.he,H=56;
@@ -2203,7 +2208,7 @@ function searchGo(s,k){
 }
 
 /* ---------- account backup ---------- */
-function say(m){var el=$('#s-msg');if(el)el.textContent=m}
+function say(m){var el=$('#s-msg')||$('#ob-msg');if(el)el.textContent=m;else toast(m)}
 function bkName(){
   var p=S.core.profile||{},who=(p.en||p.ar||'').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
   return 'ayami-account'+(who?'-'+who:'')+'-'+TODAY+'.json';
@@ -2222,6 +2227,12 @@ function nativePlatform(){
   try{var c=window.Capacitor;return !!(c&&c.isNativePlatform&&c.isNativePlatform())}catch(e){return false}
 }
 async function exportBackup(){
+  if(DB){
+    try{
+      if(dirty.size&&!flushing)await flush();
+      if(!dirty.size&&!flushing)await pull();
+    }catch(e){}
+  }
   var data=accountJSON(),name=bkName();
   if(nativePlatform()){
     var C=window.Capacitor,FS=C.Plugins&&C.Plugins.Filesystem,SH=C.Plugins&&C.Plugins.Share;
@@ -2250,10 +2261,14 @@ async function exportBackup(){
 function deepCopy(v){return v==null?null:JSON.parse(JSON.stringify(v))}
 function accountFromFile(raw){
   var imp=raw;
-  if(raw&&typeof raw==='object'&&raw.data&&typeof raw.data==='object'&&(raw.data.core||raw.data.years))imp=raw.data;
-  if(!imp||typeof imp!=='object'||!imp.core||typeof imp.core!=='object'||!imp.years||typeof imp.years!=='object')return null;
-  var out={core:deepCopy(imp.core)||{},years:{}};
-  for(var y in imp.years){if(/^\d{4}$/.test(y)&&imp.years[y]&&typeof imp.years[y]==='object')out.years[y]=deepCopy(imp.years[y])}
+  if(raw&&typeof raw==='object'){
+    if(raw.data&&typeof raw.data==='object'&&(raw.data.core||raw.data.years))imp=raw.data;
+    else if(raw.account&&typeof raw.account==='object'&&(raw.account.core||raw.account.years))imp=raw.account;
+  }
+  if(!imp||typeof imp!=='object')return null;
+  if((!imp.core||typeof imp.core!=='object')&&(!imp.years||typeof imp.years!=='object'))return null;
+  var out={core:(imp.core&&typeof imp.core==='object')?deepCopy(imp.core):{},years:{}};
+  if(imp.years&&typeof imp.years==='object')for(var y in imp.years){if(/^\d{4}$/.test(y)&&imp.years[y]&&typeof imp.years[y]==='object')out.years[y]=deepCopy(imp.years[y])}
   return out;
 }
 function resetUIForAccount(){
@@ -2275,22 +2290,30 @@ async function pushWholeAccount(){
   }catch(e){setSave('error');return false}
 }
 async function applyAccount(imp){
-  clearTimeout(ftimer);dirty.clear();
-  setSave(DB?'saving':'local');
-  S={core:imp.core,years:imp.years};normalize();saveLocal();
-  resetUIForAccount();closeModal();applyLang();applyTheme();
-  if(S.core.profile&&S.core.profile.ar&&S.core.profile.en){
-    started=true;
-    $('#app').hidden=false;$('#bnav').hidden=false;$('#onb').hidden=true;
-    render();
-  }else{
-    started=false;
-    $('#app').hidden=true;$('#bnav').hidden=true;$('#fab').hidden=true;
-    showOnboarding();
-  }
-  var ok=await pushWholeAccount();
-  if(ok&&NATIVE)reschedule();
-  return ok;
+  importing=true;
+  try{
+    clearTimeout(ftimer);dirty.clear();
+    var guard=0;
+    while(flushing&&guard++<120)await new Promise(function(r){setTimeout(r,50)});
+    clearTimeout(ftimer);dirty.clear();
+    setSave(DB?'saving':'local');
+    var wasStarted=started;
+    S={core:imp.core,years:imp.years};normalize();saveLocal();
+    resetUIForAccount();closeModal();applyLang();applyTheme();
+    if(S.core.profile&&S.core.profile.ar&&S.core.profile.en){
+      started=true;
+      $('#app').hidden=false;$('#bnav').hidden=false;$('#onb').hidden=true;
+      render();
+      if(!wasStarted){initNative();swipeTip()}
+    }else{
+      started=false;
+      $('#app').hidden=true;$('#bnav').hidden=true;$('#fab').hidden=true;
+      showOnboarding();
+    }
+    var ok=await pushWholeAccount();
+    if(NATIVE)reschedule();
+    return ok;
+  }finally{importing=false}
 }
 function importBackup(file){
   if(!file)return;
@@ -2403,7 +2426,9 @@ function showOnboarding(){
       '<label class="fld">'+L('ob_nameAr')+'<input type="text" id="ob-ar" required aria-required="true" maxlength="40" dir="rtl" lang="ar" inputmode="text" spellcheck="false" autocorrect="off" value="'+esc(p.ar||'')+'" autocomplete="off"></label>'+
       '<label class="fld">'+L('ob_nameEn')+'<input type="text" id="ob-en" required aria-required="true" maxlength="40" dir="ltr" lang="en" inputmode="text" spellcheck="false" autocorrect="off" autocapitalize="words" value="'+esc(p.en||'')+'" autocomplete="off"></label>'+
       '<p class="hint">'+L('ob_hint')+'</p><p class="err" id="ob-err" role="alert" hidden></p>'+
-      '<button class="btn big" type="submit">'+L('ob_start')+'</button></div></form>';
+      '<button class="btn big" type="submit">'+L('ob_start')+'</button>'+
+      '<label class="btn sec" style="display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer">'+L('ob_haveFile')+'<input type="file" id="ob-im" accept=".json,application/json" hidden></label>'+
+      '<p class="note" id="ob-msg" role="status"></p></div></form>';
   }
   draw();o.hidden=false;
   o.onchange=function(ev){
@@ -2502,6 +2527,7 @@ document.addEventListener('click',function(ev){
   else if(a==='post'){if(M&&M.viewK)doPostpone(dk(addDays(pk(M.viewK),+el.dataset.n)))}
   else if(a==='postd'){var pd=$('#f-postd');doPostpone(pd?pd.value:'')}
   else if(a==='bk-export')exportBackup();
+  else if(a==='home-restore-no'){S.core.hideRestore=1;mark('core');render()}
   else if(a==='acct-del'){var ab=$('#acct-box');if(ab)ab.innerHTML='<span class="lb" style="color:var(--danger)">'+L('s_danger')+'</span><p class="err">'+L('s_delConfirm')+'</p><div class="acts"><button class="btn dng" type="button" data-act="acct-yes">'+L('s_delYes')+'</button><button class="btn sec" type="button" data-act="acct-no">'+L('delBack')+'</button></div><p class="note" id="acct-msg" role="status"></p>'}
   else if(a==='acct-no')render();
   else if(a==='acct-yes')deleteAccount(el);
@@ -2560,6 +2586,8 @@ document.addEventListener('input',function(ev){
 document.addEventListener('change',function(ev){
   var t=ev.target;
   if(t.id==='bk-im'){importBackup(t.files&&t.files[0]);t.value='';return}
+  if(t.id==='ob-im'){importBackup(t.files&&t.files[0]);t.value='';return}
+  if(t.id==='home-im'){importBackup(t.files&&t.files[0]);t.value='';return}
   if(M&&!M.search&&(t.name==='f-scope'||t.id==='f-rep')){syncModal();return}
   if(t.id==='st-nameAr'||t.id==='st-nameEn'){var pr0=S.core.profile||{};if(!t.value.trim()){t.value=t.id==='st-nameAr'?(pr0.ar||''):(pr0.en||'');toast(L('ob_err'));return}S.core.profile={ar:$('#st-nameAr').value.trim(),en:$('#st-nameEn').value.trim()};mark('core');return}
   if(t.name==='st-lang'){S.core.settings.lang=t.value;applyLang();mark('core');render();return}
